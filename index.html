@@ -10,19 +10,20 @@
     <meta name="googlebot" content="noindex, nofollow, noarchive, noimageindex">
 
     <!-- Link preview (Open Graph) for LINE / Facebook / Discord / Threads etc.
-         og:image / og:url: after uploading to GitHub Pages, change these to the full URL,
-         e.g. https://YOUR-NAME.github.io/gingerbread-game/og-image.png (some apps need a full URL) -->
+         og:image / og:url: full GitHub Pages URLs (needed by LINE / Facebook)
+         -->
     <meta name="description" content="PLAN AN UNFORGETTABLE MOONLIGHT PROPOSAL!">
     <meta property="og:type" content="website">
     <meta property="og:title" content="千ゼ聖誕薑餅人求婚遊戲">
     <meta property="og:description" content="PLAN AN UNFORGETTABLE MOONLIGHT PROPOSAL!">
-    <meta property="og:image" content="og-image.png">
+    <meta property="og:url" content="https://tenseven017.github.io/2027senxen-gingerbread/">
+    <meta property="og:image" content="https://tenseven017.github.io/2027senxen-gingerbread/og-image.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="千ゼ聖誕薑餅人求婚遊戲">
     <meta name="twitter:description" content="PLAN AN UNFORGETTABLE MOONLIGHT PROPOSAL!">
-    <meta name="twitter:image" content="og-image.png">
+    <meta name="twitter:image" content="https://tenseven017.github.io/2027senxen-gingerbread/og-image.png">
     <!-- Favicon: 🚀 emoji (SVG works in Chrome/Firefox/Edge; a PNG version is generated below for Safari) -->
     <link id="favicon" rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
     <script>
@@ -43,7 +44,6 @@
     <!-- Google Pixel Font -->
     <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
     <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
     <!-- html2canvas (Screenshot) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <style>
@@ -194,6 +194,7 @@
         @font-face {
             font-family: 'Cubic11';
             src: url('fonts/Cubic_11.woff2') format('woff2'),
+                 url('Cubic_11.woff2') format('woff2'), /* GitHub repo keeps it next to index.html */
                  url('https://cdn.jsdelivr.net/gh/ACh-K/Cubic-11@main/fonts/web/Cubic_11.woff2') format('woff2');
             font-display: swap;
         }
@@ -339,6 +340,45 @@
         @keyframes rotatePhone { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-90deg); } }
 
         /* Memory card preview */
+        /* Page background outside the game screen (see drawPageBackground) */
+        .page-bg { position: fixed; left: 0; top: 0; z-index: -1; pointer-events: none; }
+        #page-bg-dusk, #page-bg-twilight { opacity: 0; transition: opacity 2s ease-in-out; }
+        #page-bg-dusk.show, #page-bg-twilight.show { opacity: 1; }
+
+        /* Welcome screen: "about this game" button + notice */
+        .about-btn {
+            position: absolute; left: -4px; top: -4px;
+            padding: 4px 10px;
+            font-family: 'Cubic11', sans-serif; font-size: 14px; line-height: 1.4;
+            color: #e2e8f0; background: rgba(15, 23, 42, 0.8); border: 2px solid #64748b;
+        }
+        .about-btn:hover, .about-btn:focus-visible { color: #fff; background: #334155; border-color: #fff; }
+        #about-modal {
+            position: absolute; inset: 0; z-index: 45;
+            display: none; align-items: center; justify-content: center;
+            background: rgba(0, 0, 0, 0.75);
+        }
+        #about-modal.show { display: flex; }
+        #about-modal .about-panel {
+            padding: 24px 32px; text-align: center;
+            font-family: 'Cubic11', sans-serif; font-size: 18px; line-height: 1.7;
+            color: #e2e8f0; background: #0f172a; border: 4px solid #fff;
+        }
+        #about-modal h2 { font-size: 22px; color: #f472b6; margin-bottom: 10px; }
+        #about-modal p { margin-bottom: 12px; }
+        #about-modal .about-key { color: #fde047; }
+        #about-modal .pixel-btn { font-family: 'Cubic11', sans-serif; font-size: 16px; padding: 5px 20px; }
+
+        /* Ending screen: small feedback link (opens Wavebox in a new tab) */
+        .feedback-link {
+            position: absolute; right: 20px; bottom: 20px;
+            padding: 6px 12px;
+            font-family: 'Cubic11', monospace; font-size: 15px; line-height: 1.4;
+            color: #e2e8f0; text-decoration: none;
+            background: rgba(15, 23, 42, 0.8); border: 2px solid #64748b;
+        }
+        .feedback-link:hover, .feedback-link:focus-visible { color: #fff; background: #334155; border-color: #fff; }
+
         #card-modal img {
             height: 470px; width: auto;
             image-rendering: auto;
@@ -346,8 +386,16 @@
             box-shadow: 6px 6px 0 #000;
         }
     </style>
+    <!-- Tailwind CSS v3.4.17, pre-generated and inlined so the layout never depends on a CDN.
+         Using a NEW Tailwind class? It must be added here too. -->
+    <style id="tailwind-static">*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.visible{visibility:visible}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0px}.bottom-4{bottom:1rem}.left-0{left:0px}.left-4{left:1rem}.right-3{right:0.75rem}.right-4{right:1rem}.top-1{top:0.25rem}.top-3{top:0.75rem}.z-0{z-index:0}.z-10{z-index:10}.z-20{z-index:20}.z-30{z-index:30}.z-40{z-index:40}.my-2{margin-top:0.5rem;margin-bottom:0.5rem}.my-auto{margin-top:auto;margin-bottom:auto}.mb-1{margin-bottom:0.25rem}.mb-2{margin-bottom:0.5rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.mt-2{margin-top:0.5rem}.mt-9{margin-top:2.25rem}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-full{height:100%}.min-h-\[110px\]{min-height:110px}.w-52{width:13rem}.w-full{width:100%}.max-w-xl{max-width:36rem}.shrink{flex-shrink:1}.-rotate-12{--tw-rotate:-12deg;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.rotate-12{--tw-rotate:12deg;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.transform{transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes bounce{0%, 100%{transform:translateY(-25%);animation-timing-function:cubic-bezier(0.8,0,1,1)}50%{transform:none;animation-timing-function:cubic-bezier(0,0,0.2,1)}}.animate-bounce{animation:bounce 1s infinite}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite}.cursor-crosshair{cursor:crosshair}.cursor-not-allowed{cursor:not-allowed}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;user-select:none}.resize{resize:both}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.grid-cols-5{grid-template-columns:repeat(5, minmax(0, 1fr))}.flex-row{flex-direction:row}.flex-col{flex-direction:column}.items-center{align-items:center}.items-stretch{align-items:stretch}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-4{gap:1rem}.gap-8{gap:2rem}.overflow-hidden{overflow:hidden}.rounded{border-radius:0.25rem}.border{border-width:1px}.border-2{border-width:2px}.border-4{border-width:4px}.border-slate-600{--tw-border-opacity:1;border-color:rgb(71 85 105 / var(--tw-border-opacity, 1))}.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 65 85 / var(--tw-border-opacity, 1))}.border-white{--tw-border-opacity:1;border-color:rgb(255 255 255 / var(--tw-border-opacity, 1))}.border-yellow-400{--tw-border-opacity:1;border-color:rgb(250 204 21 / var(--tw-border-opacity, 1))}.border-yellow-600{--tw-border-opacity:1;border-color:rgb(202 138 4 / var(--tw-border-opacity, 1))}.bg-black\/80{background-color:rgb(0 0 0 / 0.8)}.bg-black\/90{background-color:rgb(0 0 0 / 0.9)}.bg-blue-500{--tw-bg-opacity:1;background-color:rgb(59 130 246 / var(--tw-bg-opacity, 1))}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105 / var(--tw-bg-opacity, 1))}.bg-green-500{--tw-bg-opacity:1;background-color:rgb(34 197 94 / var(--tw-bg-opacity, 1))}.bg-red-500{--tw-bg-opacity:1;background-color:rgb(239 68 68 / var(--tw-bg-opacity, 1))}.bg-rose-700{--tw-bg-opacity:1;background-color:rgb(190 18 60 / var(--tw-bg-opacity, 1))}.bg-sky-700{--tw-bg-opacity:1;background-color:rgb(3 105 161 / var(--tw-bg-opacity, 1))}.bg-slate-700{--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-slate-900\/50{background-color:rgb(15 23 42 / 0.5)}.bg-slate-900\/80{background-color:rgb(15 23 42 / 0.8)}.bg-slate-900\/90{background-color:rgb(15 23 42 / 0.9)}.bg-slate-950{--tw-bg-opacity:1;background-color:rgb(2 6 23 / var(--tw-bg-opacity, 1))}.bg-slate-950\/95{background-color:rgb(2 6 23 / 0.95)}.bg-yellow-400{--tw-bg-opacity:1;background-color:rgb(250 204 21 / var(--tw-bg-opacity, 1))}.bg-yellow-500{--tw-bg-opacity:1;background-color:rgb(234 179 8 / var(--tw-bg-opacity, 1))}.p-1{padding:0.25rem}.p-3{padding:0.75rem}.p-4{padding:1rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-8{padding-left:2rem;padding-right:2rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.text-center{text-align:center}.text-right{text-align:right}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[10px\]{font-size:10px}.text-\[8px\]{font-size:8px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.tracking-wider{letter-spacing:0.05em}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36 / var(--tw-text-opacity, 1))}.text-black{--tw-text-opacity:1;color:rgb(0 0 0 / var(--tw-text-opacity, 1))}.text-blue-500{--tw-text-opacity:1;color:rgb(59 130 246 / var(--tw-text-opacity, 1))}.text-cyan-300{--tw-text-opacity:1;color:rgb(103 232 249 / var(--tw-text-opacity, 1))}.text-cyan-400{--tw-text-opacity:1;color:rgb(34 211 238 / var(--tw-text-opacity, 1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153 / var(--tw-text-opacity, 1))}.text-green-400{--tw-text-opacity:1;color:rgb(74 222 128 / var(--tw-text-opacity, 1))}.text-green-500{--tw-text-opacity:1;color:rgb(34 197 94 / var(--tw-text-opacity, 1))}.text-pink-400{--tw-text-opacity:1;color:rgb(244 114 182 / var(--tw-text-opacity, 1))}.text-pink-500{--tw-text-opacity:1;color:rgb(236 72 153 / var(--tw-text-opacity, 1))}.text-red-500{--tw-text-opacity:1;color:rgb(239 68 68 / var(--tw-text-opacity, 1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-yellow-300{--tw-text-opacity:1;color:rgb(253 224 71 / var(--tw-text-opacity, 1))}.text-yellow-400{--tw-text-opacity:1;color:rgb(250 204 21 / var(--tw-text-opacity, 1))}.opacity-40{opacity:0.4}.shadow{--tw-shadow:0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color), 0 1px 2px -1px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.outline-none{outline:2px solid transparent;outline-offset:2px}.outline{outline-style:solid}.blur{--tw-blur:blur(8px);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.drop-shadow-\[0_2px_0_rgba\(255\2c 255\2c 255\2c 0\.8\)\]{--tw-drop-shadow:drop-shadow(0 2px 0 rgba(255,255,255,0.8));filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.drop-shadow-\[0_4px_0_rgba\(0\2c 0\2c 0\2c 1\)\]{--tw-drop-shadow:drop-shadow(0 4px 0 rgba(0,0,0,1));filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.drop-shadow-md{--tw-drop-shadow:drop-shadow(0 4px 3px rgb(0 0 0 / 0.07)) drop-shadow(0 2px 2px rgb(0 0 0 / 0.06));filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.hover\:scale-105:hover{--tw-scale-x:1.05;--tw-scale-y:1.05;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:scale-110:hover{--tw-scale-x:1.1;--tw-scale-y:1.1;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:bg-slate-700:hover{--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}</style>
 </head>
 <body>
+    <!-- Page background: pixel snowy forest, one canvas per sky -->
+    <canvas id="page-bg-night" class="page-bg" data-html2canvas-ignore="true"></canvas>
+    <canvas id="page-bg-dusk" class="page-bg" data-html2canvas-ignore="true"></canvas>
+    <canvas id="page-bg-twilight" class="page-bg" data-html2canvas-ignore="true"></canvas>
+
 
     <!-- Main Arcade Cabinet Frame -->
     <div id="arcade-screen" class="flex flex-col justify-between p-4 relative select-none">
@@ -388,6 +436,7 @@
 
         <!-- ==================== SCREEN 1: WELCOME SCREEN ==================== -->
         <div id="screen-welcome" class="relative z-10 flex flex-col items-center justify-center h-full text-center p-4">
+            <button class="about-btn" onclick="toggleAbout(true)" data-html2canvas-ignore="true">ⓘ 製作聲明</button>
             <div class="text-2xl text-yellow-300 mb-2 leading-snug drop-shadow-[0_4px_0_rgba(0,0,0,1)]">
                 🎄 Marry <span class="text-red-500 font-bold drop-shadow-[0_2px_0_rgba(255,255,255,0.8)]">X</span>mas 🎄<br>Stone Special Night
             </div>
@@ -414,6 +463,17 @@
             <button onclick="startGame()" class="pixel-btn pixel-btn-green start-btn text-sm px-8 py-3">
                 <span class="start-arrow">▶</span>LET'S DESIGN!
             </button>
+        </div>
+
+        <!-- About notice (opened from the welcome screen; excluded from screenshots) -->
+        <div id="about-modal" role="dialog" aria-modal="true" onclick="if (event.target === this) toggleAbout(false)" data-html2canvas-ignore="true">
+            <div class="about-panel">
+                <h2>製作聲明</h2>
+                <p>本遊戲以 vibe coding 製作，<br>過程中未將原作及他人圖片提供給 AI。</p>
+                <p class="about-key">玩家繪製的圖片不會被上傳或收集，<br>也不會被 AI 使用。</p>
+                <p>請安心繪製可口的薑餅人！</p>
+                <button onclick="toggleAbout(false)" class="pixel-btn pixel-btn-green">關閉</button>
+            </div>
         </div>
 
         <!-- ==================== SCREEN 2: DRAW GINGERBREAD MAN ==================== -->
@@ -576,6 +636,8 @@
                 <button onclick="openMemoryCard()" class="pixel-btn pixel-btn-blue text-xs px-6 py-2">
                     💌 MEMORY CARD
                 </button>
+                <!-- Feedback (excluded from screenshots; stopPropagation: don't trigger the stage click) -->
+                <a class="feedback-link" href="https://wavebox.me/wave/98lkkb97gcwoaknd/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" data-html2canvas-ignore="true">💬 心得回饋箱</a>
             </div>
 
             <!-- Memory card preview -->
@@ -623,24 +685,24 @@
                     { speaker: 'partner',  text: `噢噢、{proposer}你是在向我求婚嗎？真是太優雅了，我樂意至極 🚀🩶` }
                 ],
                 2: [ // 第二隻（Dr.X）求婚
-                    { speaker: 'proposer', text: `{partner}，為了今晚的準備，我計算完所有的 launch window。` },
+                    { speaker: 'proposer', text: `{partner}，為了今晚，我計算了所有的 launch window。` },
                     { speaker: 'proposer', text: `結果就是——每一個軌道的終點，都是你在我身邊。` },
-                    { speaker: 'proposer', text: `所以{partner}，請收下這艘 🚀 ROCKET 永遠待在我的身邊。你願意和我結婚嗎？`, gift: true },
+                    { speaker: 'proposer', text: `所以{partner}，請收下這艘 🚀 ROCKET，永遠待在我的身邊。你願意和我結婚嗎？`, gift: true },
                     { speaker: 'partner',  text: `{proposer}，既然你都這麼說了，我的答案絕對是——100億%沒問題！ 🚀💚` }
                 ]
             },
             /* ---------- 💎 鑽戒 ---------- */
             diamond: {
                 1: [ // 第一隻（石神千空）求婚
-                    { speaker: 'proposer', text: `{partner}⋯⋯你還記得關於梅杜莎裡，鑽石的解理面嗎？` },
+                    { speaker: 'proposer', text: `{partner}⋯⋯你還記得梅杜莎裝置中，鑽石的解理面嗎？` },
                     { speaker: 'proposer', text: `啊？你問我為什麼會提到這個？畢竟是聖誕夜，我只是想說⋯⋯` },
-                    { speaker: 'proposer', text: `這顆 💎 FOREVER DIAMOND 是雀兒喜找到的天然鑽石，我猜你會喜歡`, gift: true },
-                    { speaker: 'partner',  text: `哦哦、真是太優雅了。不過{proposer}，你的意圖也太明顯了吧。BUT YES, I DO. 🩶✨` }
+                    { speaker: 'proposer', text: `這顆 💎 FOREVER DIAMOND 是雀兒喜找到的天然鑽石，我猜你會喜歡。`, gift: true },
+                    { speaker: 'partner',  text: `哦哦、實在是太優雅了。不過{proposer}，你的意圖也太明顯了吧。BUT YES, I DO. 🩶✨` }
                 ],
                 2: [ // 第二隻（Dr.X）求婚
                     { speaker: 'proposer', text: `{partner}，雖然鑽石不過是承受了巨大壓力的碳元素。` },
                     { speaker: 'proposer', text: `但它卻是如此優雅，每次看到它，就會想到南美那段日子。` },
-                    { speaker: 'proposer', text: `這顆 💎 DIAMOND 是我托人製作的，{partner}，你願意跟我結婚嗎？`, gift: true },
+                    { speaker: 'proposer', text: `這顆 💎 DIAMOND 是我託人製作的，{partner}，你願意跟我結婚嗎？`, gift: true },
                     { speaker: 'partner',  text: `真是老派啊，{proposer}大叔。那我就不客氣地收下啦 💎💚` }
                 ]
             },
@@ -662,8 +724,8 @@
             /* ---------- 🪨 梅杜莎（只有第一隻能選） ---------- */
             medusa: [
                 { speaker: 'proposer', text: `{partner}，你還記得石之世界我送你的第一份禮物嗎？` },
-                { speaker: 'proposer', text: `果然不出我所料，你的驚訝反應跟我100億%地如出一轍。` },
-                { speaker: 'proposer', text: `這次，我想再用這枚 🪨 MEDUSA 大老師，邀請你參與我的時光機計畫`, gift: true },
+                { speaker: 'proposer', text: `果然不出我所料，你的驚訝反應跟我預料的100億%如出一轍。` },
+                { speaker: 'proposer', text: `這次，我想再用這枚 🪨 MEDUSA 大老師，邀請你參與我的時光機計畫。`, gift: true },
                 { speaker: 'partner',  text: `當然，未知的探索永遠是科學最好的贈禮。{proposer}，YES I DO。 🪨🩶` }
             ],
             /* ---------- 🎯 子彈（只有第二隻能選） ---------- */
@@ -671,7 +733,7 @@
                 { speaker: 'proposer', text: `{partner}，你還記得石之世界我送你的第一份「禮物」嗎？` },
                 { speaker: 'proposer', text: `當我知道那個科學家是你的時候，好像一切都說得通了。` },
                 { speaker: 'proposer', text: `雖然那枚 🎯 BULLET 現在看起來不是什麼好的見面禮，但如果可以⋯⋯`, gift: true },
-                { speaker: 'partner',  text: `蛤？什麼子彈。{proposer}，你送給我的不是玉米嗎？這可是復活人類的一份大禮呢！ 🎯💚` }
+                { speaker: 'partner',  text: `蛤？什麼子彈？{proposer}，你送給我的不是玉米嗎？這可是復活人類的一份大禮呢！ 🎯💚` }
             ]
         };
 
@@ -849,6 +911,26 @@
             bgmTimer = setTimeout(playBGMSequence, delay * 1000 + 400);
         }
 
+        /* ==================== SAVE IMAGE ====================
+           SHOT pictures and memory cards are normal downloads: they go to the browser's Downloads folder,
+           with no folder picker or permission prompt. */
+        function saveImageBlob(blob, filename) {
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url; a.download = filename;
+            document.body.appendChild(a); a.click(); a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }
+        function showSavedToast() {
+            const toast = document.getElementById('screenshot-toast');
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 1200);
+        }
+        const fileStamp = () => {
+            const d = new Date(), p2 = n => String(n).padStart(2, '0');
+            return `${d.getFullYear()}${p2(d.getMonth() + 1)}${p2(d.getDate())}-${p2(d.getHours())}${p2(d.getMinutes())}${p2(d.getSeconds())}`;
+        };
+
         /* ==================== SCREENSHOT ==================== */
         let isCapturing = false;
         const screenNames = { 1: 'welcome', 2: 'design-1', 3: 'design-2', 4: 'setup', 5: 'proposal' };
@@ -880,23 +962,10 @@
                 void flash.offsetWidth; // restart animation
                 flash.classList.add('flash');
 
-                const stamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
-                const filename = `gingerbread-${screenNames[state.currentStep] || 'screen'}-${stamp}.png`;
-
-                shot.toBlob(blob => {
-                    const url = URL.createObjectURL(blob);
-                    const a = document.createElement('a');
-                    a.href = url;
-                    a.download = filename;
-                    document.body.appendChild(a);
-                    a.click();
-                    a.remove();
-                    setTimeout(() => URL.revokeObjectURL(url), 1000);
-                }, 'image/png');
-
-                const toast = document.getElementById('screenshot-toast');
-                toast.classList.add('show');
-                setTimeout(() => toast.classList.remove('show'), 1200);
+                const filename = `gingerbread-${screenNames[state.currentStep] || 'screen'}-${fileStamp()}.png`;
+                const blob = await new Promise(res => shot.toBlob(res, 'image/png'));
+                saveImageBlob(blob, filename);
+                showSavedToast();
             } catch (err) {
                 console.error('Screenshot failed:', err);
                 alert('Screenshot failed, please try again.');
@@ -904,6 +973,59 @@
                 isCapturing = false;
             }
         }
+
+        /* ==================== PAGE BACKGROUND (outside the game screen) ====================
+           Pixel snowy forest. Night by default; during the proposal it fades to match the dusk / twilight sky.
+           One still canvas per sky, stacked, so changing sky is only an opacity fade. */
+        const PAGE_SKIES = {
+            night:    { sky: ['#070b18', '#0f1530', '#1e2250'], stars: 1,   far: '#101a36', near: '#15223f', snow: '#33415f', rim: '#4b5b7e' },
+            dusk:     { sky: ['#110e2a', '#47201b', '#84471f'], stars: 0.5, far: '#26121c', near: '#331a20', snow: '#584350', rim: '#86686a' },
+            twilight: { sky: ['#110e2c', '#391650', '#6b3272'], stars: 0.8, far: '#1c0f34', near: '#271443', snow: '#4b406e', rim: '#786798' }
+        };
+        function drawPageBackground() {
+            const P = 4, W = Math.ceil(window.innerWidth / P), H = Math.ceil(window.innerHeight / P), ground = H - 20;
+            Object.entries(PAGE_SKIES).forEach(([key, c]) => {
+                const cvs = document.getElementById(`page-bg-${key}`);
+                cvs.width = W; cvs.height = H;
+                cvs.style.width = `${W * P}px`; cvs.style.height = `${H * P}px`;
+                const g = cvs.getContext('2d');
+                const rand = seededRandom(7); // same seed: stars and trees line up in every sky
+                const px = (x, y, w, h, color) => { g.fillStyle = color; g.fillRect(Math.round(x), Math.round(y), w, h); };
+
+                const sky = g.createLinearGradient(0, 0, 0, H);
+                c.sky.forEach((color, i) => sky.addColorStop(i / (c.sky.length - 1), color));
+                g.fillStyle = sky;
+                g.fillRect(0, 0, W, H);
+
+                g.globalAlpha = c.stars;
+                for (let i = 0; i < W * H / 420; i++) px(rand() * W, rand() * H * 0.75, 1, 1, ['#334166', '#475985', '#7f8fb5'][Math.floor(rand() * 3)]);
+                for (let i = 0; i < 9; i++) {
+                    const x = Math.floor(rand() * W), y = Math.floor(rand() * H * 0.7);
+                    px(x - 1, y, 3, 1, '#8fa0c8'); px(x, y - 1, 1, 3, '#8fa0c8');
+                }
+                g.globalAlpha = 1;
+
+                const tree = (x, baseY, h, color) => {
+                    for (let y = 0; y < h; y++) {
+                        const tier = y / h * 3;
+                        const half = Math.round((Math.floor(tier) * 0.55 + (tier % 1) + 0.15) * h * 0.13);
+                        px(x - half, baseY - h + y, half * 2 + 1, 1, color);
+                    }
+                };
+                for (let x = 0; x < W; x += 17 + rand() * 9) tree(Math.floor(x), ground + 3, Math.floor(20 + rand() * 16), c.far);
+                for (let x = 5; x < W; x += 29 + rand() * 16) tree(Math.floor(x), ground + 5, Math.floor(28 + rand() * 18), c.near);
+
+                for (let x = 0; x < W; x++) {
+                    const y = ground + Math.round(Math.sin(x / 23) * 2 + Math.sin(x / 9));
+                    px(x, y, 1, H - y, c.snow);
+                    px(x, y, 1, 2, c.rim);
+                }
+            });
+        }
+        function setPageSky(key) { // night and snowyNight both use the night forest
+            ['dusk', 'twilight'].forEach(k => document.getElementById(`page-bg-${k}`).classList.toggle('show', k === key));
+        }
+        window.addEventListener('resize', drawPageBackground);
 
         /* ==================== BACKGROUND SNOW EFFECT ==================== */
         const snowflakes = Array.from({ length: 45 }, () => ({
@@ -1662,6 +1784,12 @@
 
         /* ==================== FLOW CONTROLLERS ==================== */
 
+        function toggleAbout(open) {
+            initAudio();
+            playSound('click');
+            document.getElementById('about-modal').classList.toggle('show', open);
+        }
+
         function startGame() {
             initAudio();
             playSound('click');
@@ -1850,6 +1978,7 @@
             const skyKey = skyKeys[Math.floor(Math.random() * skyKeys.length)];
             const sky = SKY_THEMES[skyKey];
             state.lastSky = skyKey; // reused by the memory card
+            setPageSky(skyKey);
             const giftAnim = { start: null, popped: false };
 
             // Falling pixel snow (snowy night only)
@@ -1889,7 +2018,12 @@
 
                 // Pixel full moon with stepped halo
                 const moonX = 610, moonY = 95;
-                stageCtx.drawImage(sp.moon.canvas, moonX - sp.moon.center, moonY - sp.moon.center);
+                // The 800x420 stage is stretched to fill the screen, so squash the moon by the same ratio to keep it a true circle
+                const stretch = (stageCanvas.clientHeight / stageCanvas.height) / (stageCanvas.clientWidth / stageCanvas.width) || 1;
+                const moonSY = 0.75, moonSX = moonSY * stretch; // 0.75: each 4px moon pixel becomes exactly 3 stage rows
+                stageCtx.drawImage(sp.moon.canvas,
+                    Math.round(moonX - sp.moon.center * moonSX), Math.round(moonY - sp.moon.center * moonSY),
+                    Math.round(sp.moon.canvas.width * moonSX), Math.round(sp.moon.canvas.height * moonSY));
 
                 // Drifting pixel clouds (moonlit edges)
                 sp.cloudPaths.forEach(c => {
@@ -2594,6 +2728,7 @@
         }
 
         function resetGame() {
+            setPageSky('night');
             state.currentStep = 1;
             state.gb1 = { name: "石神千空", color: GB_DEFAULT_COLORS[1], pose: "cheer", iceCanvas: null };
             state.gb2 = { name: "Dr.X", color: GB_DEFAULT_COLORS[2], pose: "cheer", iceCanvas: null };
@@ -2761,27 +2896,23 @@
             modal.classList.remove('flex');
         }
 
-        function saveMemoryCard() {
+        async function saveMemoryCard() {
             if (!memoryCardCanvas) return;
             playSound('shutter');
-            const d = new Date();
-            const filename = `senxen-memory-card-${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}.png`;
-            memoryCardCanvas.toBlob(async blob => {
-                // Phones: open the share sheet (save to Photos / send to LINE); otherwise download
-                const file = new File([blob], filename, { type: 'image/png' });
-                if (IS_TOUCH && navigator.canShare && navigator.canShare({ files: [file] })) {
-                    try { await navigator.share({ files: [file] }); return; } catch (e) { if (e.name === 'AbortError') return; }
-                }
-                const url = URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = url; a.download = filename;
-                document.body.appendChild(a); a.click(); a.remove();
-                setTimeout(() => URL.revokeObjectURL(url), 1000);
-            }, 'image/png');
+            const filename = `senxen-memory-card-${fileStamp()}.png`;
+            const blob = await new Promise(res => memoryCardCanvas.toBlob(res, 'image/png'));
+            // Phones: open the share sheet (save to Photos / send to LINE)
+            const file = new File([blob], filename, { type: 'image/png' });
+            if (IS_TOUCH && navigator.canShare && navigator.canShare({ files: [file] })) {
+                try { await navigator.share({ files: [file] }); return; } catch (e) { if (e.name === 'AbortError') return; }
+            }
+            saveImageBlob(blob, filename);
+            showSavedToast();
         }
 
         // Initialize Background Canvas & Previews on Load
         window.onload = () => {
+            drawPageBackground();
             renderSnow();
             startWelcomeScene();
             drawRocketCookie('rocket-cookie-preview');
