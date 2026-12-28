@@ -1,0 +1,2958 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>千ゼ クリスマス・ジンジャーブレッド プロポーズゲーム</title>
+
+    <!-- Keep this page out of Google / search engines -->
+    <meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+    <meta name="googlebot" content="noindex, nofollow, noarchive, noimageindex">
+
+    <!-- Link preview (Open Graph) for LINE / Facebook / Discord / Threads etc.
+         og:image / og:url: full GitHub Pages URLs (needed by LINE / Facebook)
+         -->
+    <meta name="description" content="PLAN AN UNFORGETTABLE MOONLIGHT PROPOSAL!">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="千ゼ クリスマス・ジンジャーブレッド プロポーズゲーム">
+    <meta property="og:description" content="PLAN AN UNFORGETTABLE MOONLIGHT PROPOSAL!">
+    <meta property="og:url" content="https://tenseven017.github.io/2027senxen-gingerbread/index-ja.html">
+    <meta property="og:image" content="https://tenseven017.github.io/2027senxen-gingerbread/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="千ゼ クリスマス・ジンジャーブレッド プロポーズゲーム">
+    <meta name="twitter:description" content="PLAN AN UNFORGETTABLE MOONLIGHT PROPOSAL!">
+    <meta name="twitter:image" content="https://tenseven017.github.io/2027senxen-gingerbread/og-image.png">
+    <!-- Favicon: 🚀 emoji (SVG works in Chrome/Firefox/Edge; a PNG version is generated below for Safari) -->
+    <link id="favicon" rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
+    <script>
+        // Safari ignores SVG favicons: draw the emoji onto a canvas and use it as a PNG favicon instead
+        (function () {
+            try {
+                const c = document.createElement('canvas');
+                c.width = c.height = 64;
+                const g = c.getContext('2d');
+                g.font = '52px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif';
+                g.textAlign = 'center';
+                g.textBaseline = 'middle';
+                g.fillText('🚀', 32, 36);
+                document.getElementById('favicon').href = c.toDataURL('image/png');
+            } catch (e) { /* keep the SVG favicon */ }
+        })();
+    </script>
+    <!-- Google Pixel Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <!-- html2canvas (Screenshot) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        body {
+            background-color: #0f172a;
+            font-family: 'Press Start 2P', monospace;
+            color: #ffffff;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            height: 100vh;
+            height: 100dvh; /* phones: exclude the browser bars */
+            touch-action: manipulation; /* no double-tap zoom */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Pixel Art Border Style */
+        .pixel-box {
+            border: 4px solid #ffffff;
+            box-shadow:
+                -4px 0 0 0 #1e293b,
+                4px 0 0 0 #1e293b,
+                0 -4px 0 0 #1e293b,
+                0 4px 0 0 #1e293b,
+                inset 0 0 0 4px #cbd5e1;
+            image-rendering: pixelated;
+        }
+
+        .pixel-btn {
+            position: relative;
+            background-color: #dc2626;
+            color: white;
+            border: 4px solid #000;
+            padding: 10px 16px;
+            font-size: 12px;
+            cursor: pointer;
+            box-shadow: inset -4px -4px 0px 0px #991b1b, 4px 4px 0px 0px #000;
+            transition: transform 0.05s;
+        }
+
+        .pixel-btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: inset -2px -2px 0px 0px #991b1b, 2px 2px 0px 0px #000;
+        }
+
+        .pixel-btn-green {
+            background-color: #16a34a;
+            box-shadow: inset -4px -4px 0px 0px #15803d, 4px 4px 0px 0px #000;
+        }
+        .pixel-btn-green:active {
+            box-shadow: inset -2px -2px 0px 0px #15803d, 2px 2px 0px 0px #000;
+        }
+
+        .pixel-btn-yellow {
+            background-color: #ca8a04;
+            color: #000;
+            box-shadow: inset -4px -4px 0px 0px #a16207, 4px 4px 0px 0px #000;
+        }
+
+        .pixel-btn-blue {
+            background-color: #2563eb;
+            box-shadow: inset -4px -4px 0px 0px #1d4ed8, 4px 4px 0px 0px #000;
+        }
+
+        /* Fixed Viewport Arcade Screen Container */
+        #arcade-screen {
+            /* Always laid out at 800x600, then scaled to fit the window (see fitArcadeScreen) */
+            width: 800px;
+            height: 600px;
+            flex-shrink: 0;
+            transform: scale(var(--arcade-scale, 1));
+            transform-origin: center center;
+            background: linear-gradient(to bottom, #050b14, #111827);
+            position: relative;
+            overflow: hidden;
+            border: 8px solid #334155;
+            border-radius: 8px;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.8), 0 0 15px rgba(239, 68, 68, 0.3);
+        }
+
+        /* Screen Scanline Effect */
+        #arcade-screen::after {
+            content: " ";
+            display: block;
+            position: absolute;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%);
+            background-size: 100% 4px;
+            z-index: 50;
+            pointer-events: none;
+            opacity: 0.6;
+        }
+
+        /* Canvas Smooth Pixelation */
+        canvas {
+            image-rendering: pixelated;
+            image-rendering: crisp-edges;
+        }
+
+        .color-dot {
+            width: 28px;
+            height: 28px;
+            border: 3px solid #000;
+            cursor: pointer;
+            display: inline-block;
+        }
+        .color-dot.selected {
+            outline: 3px solid #facc15;
+            outline-offset: 2px;
+        }
+
+        /* Typewriter Cursor */
+        .cursor {
+            display: inline-block;
+            width: 10px;
+            height: 16px;
+            background-color: white;
+            animation: blink 0.8s infinite;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* 8-bit Lights Garland */
+        .garland-light {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            display: inline-block;
+            margin: 0 6px;
+            animation: lightPulse 1.2s infinite alternate;
+        }
+        @keyframes lightPulse {
+            0% { opacity: 0.3; filter: drop-shadow(0 0 0px transparent); }
+            100% { opacity: 1; filter: drop-shadow(0 0 6px currentColor); }
+        }
+
+        /* Chinese pixel font: 俐方體 11 號 (Cubic 11, OFL). Local copy first, CDN as fallback. */
+        @font-face {
+            font-family: 'Cubic11';
+            src: url('fonts/Cubic_11.woff2') format('woff2'),
+                 url('Cubic_11.woff2') format('woff2'), /* GitHub repo keeps it next to index.html */
+                 url('https://cdn.jsdelivr.net/gh/ACh-K/Cubic-11@main/fonts/web/Cubic_11.woff2') format('woff2');
+            font-display: swap;
+        }
+        /* Names: Chinese AND English both in Cubic 11 so mixed names (e.g. "SENKU千空") match.
+           Sizes must be multiples of 11px (Cubic 11's pixel grid) to stay crisp. */
+        .cjk-name {
+            font-family: 'Cubic11', monospace;
+            font-size: 11px;
+            -webkit-font-smoothing: none;
+        }
+        /* 16.5px = 1.5x Cubic 11 -> exactly 3 device pixels per font pixel on Retina, so still crisp */
+        .cjk-name-md {
+            font-family: 'Cubic11', monospace;
+            font-size: 16.5px;
+            line-height: 1.3;
+            -webkit-font-smoothing: none;
+        }
+        .cjk-name-lg {
+            font-family: 'Cubic11', monospace;
+            font-size: 22px;
+            line-height: 1.2;
+            -webkit-font-smoothing: none;
+        }
+        /* Proposal dialogue: everything in Cubic 11 at 2x (22px) */
+        .cjk-dialogue {
+            font-family: 'Cubic11', monospace;
+            font-size: 16.5px;   /* 1.5x Cubic 11: crisp on Retina */
+            line-height: 1.5;
+            -webkit-font-smoothing: none;
+        }
+
+        /* Roast (skin tone) swatches */
+        .roast-dot {
+            width: 24px;
+            height: 24px;
+            border: 2px solid #94a3b8;
+            cursor: pointer;
+        }
+        .roast-dot:hover { transform: scale(1.1); }
+        .roast-dot.selected {
+            outline: 3px solid #facc15;
+            outline-offset: 2px;
+        }
+
+        /* Pose picker thumbnails */
+        .pose-btn {
+            border: 2px solid #475569;
+            background: #0f172a;
+            padding: 1px;
+            cursor: pointer;
+        }
+        .pose-btn:hover { border-color: #94a3b8; }
+        .pose-btn.selected {
+            border-color: #facc15;
+            background: #334155;
+        }
+
+        /* 8-bit stepped hop (moves in whole 4px steps, no smooth easing) */
+        .pixel-hop {
+            animation: pixelHop 0.9s steps(1) infinite;
+        }
+        @keyframes pixelHop {
+            0%   { transform: translateY(0); }
+            25%  { transform: translateY(-4px); }
+            50%  { transform: translateY(-8px); }
+            75%  { transform: translateY(-4px); }
+        }
+
+        /* Welcome START button: quiet by default, NES-menu style feedback on hover */
+        .start-btn:hover {
+            transform: translateY(-4px);
+        }
+        .start-btn:active {
+            transform: translate(2px, 0);
+        }
+        .start-btn .start-arrow {
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            visibility: hidden;
+        }
+        .start-btn:hover .start-arrow {
+            visibility: visible;
+            animation: arrowBlink 0.6s steps(1) infinite;
+        }
+        @keyframes arrowBlink {
+            0%   { opacity: 1; }
+            50%  { opacity: 0; }
+        }
+
+        /* Screenshot Camera Flash */
+        #camera-flash {
+            position: absolute;
+            inset: 0;
+            background: #ffffff;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 60;
+        }
+        #camera-flash.flash {
+            animation: cameraFlash 0.35s ease-out;
+        }
+        @keyframes cameraFlash {
+            0% { opacity: 0.9; }
+            100% { opacity: 0; }
+        }
+
+        /* Screenshot Saved Toast */
+        #screenshot-toast {
+            position: absolute;
+            top: 48px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 61;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+        #screenshot-toast.show {
+            opacity: 1;
+        }
+        /* Drawing canvas: finger strokes draw instead of scrolling/zooming the page */
+        #drawing-canvas {
+            touch-action: none;
+            /* shown a little larger than its 280x320 pixels so it lines up with the tools panel */
+            width: 297.5px; height: 340px;
+            image-rendering: pixelated;
+        }
+
+        /* Phone held upright: suggest landscape (dismissible) */
+        #rotate-hint {
+            position: fixed; inset: 0; z-index: 100;
+            background: rgba(5, 11, 20, 0.94);
+            display: none; flex-direction: column; align-items: center; justify-content: center;
+            gap: 18px; padding: 24px; text-align: center;
+        }
+        #rotate-hint.show { display: flex; }
+        #rotate-hint .phone {
+            width: 34px; height: 56px; border: 4px solid #fde047; border-radius: 6px;
+            animation: rotatePhone 2s steps(1) infinite;
+        }
+        @keyframes rotatePhone { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-90deg); } }
+
+        /* Memory card preview */
+        /* Page background outside the game screen (see drawPageBackground) */
+        .page-bg { position: fixed; left: 0; top: 0; z-index: -1; pointer-events: none; }
+        #page-bg-dusk, #page-bg-twilight { opacity: 0; transition: opacity 2s ease-in-out; }
+        #page-bg-dusk.show, #page-bg-twilight.show { opacity: 1; }
+
+        /* Welcome screen: "about this game" button + notice */
+        .about-btn {
+            position: absolute; left: -4px; top: -4px;
+            padding: 4px 10px;
+            font-family: 'Cubic11', sans-serif; font-size: 14px; line-height: 1.4;
+            color: #e2e8f0; background: rgba(15, 23, 42, 0.8); border: 2px solid #64748b;
+        }
+        .about-btn:hover, .about-btn:focus-visible { color: #fff; background: #334155; border-color: #fff; }
+        #about-modal {
+            position: absolute; inset: 0; z-index: 45;
+            display: none; align-items: center; justify-content: center;
+            background: rgba(0, 0, 0, 0.75);
+        }
+        #about-modal.show { display: flex; }
+        #about-modal .about-panel {
+            padding: 24px 32px; text-align: center;
+            font-family: 'Cubic11', sans-serif; font-size: 18px; line-height: 1.7;
+            color: #e2e8f0; background: #0f172a; border: 4px solid #fff;
+        }
+        #about-modal h2 { font-size: 22px; color: #f472b6; margin-bottom: 10px; }
+        #about-modal p { margin-bottom: 12px; }
+        #about-modal .about-key { color: #fde047; }
+        #about-modal .pixel-btn { font-family: 'Cubic11', sans-serif; font-size: 16px; padding: 5px 20px; }
+
+        /* Ending screen: small feedback link (opens Wavebox in a new tab) */
+        .feedback-link {
+            position: absolute; right: 20px; bottom: 20px;
+            padding: 6px 12px;
+            font-family: 'Cubic11', monospace; font-size: 15px; line-height: 1.4;
+            color: #e2e8f0; text-decoration: none;
+            background: rgba(15, 23, 42, 0.8); border: 2px solid #64748b;
+        }
+        .feedback-link:hover, .feedback-link:focus-visible { color: #fff; background: #334155; border-color: #fff; }
+
+        #card-modal img {
+            height: 470px; width: auto;
+            image-rendering: auto;
+            border: 4px solid #fff;
+            box-shadow: 6px 6px 0 #000;
+        }
+    </style>
+    <!-- Tailwind CSS v3.4.17, pre-generated and inlined so the layout never depends on a CDN.
+         Using a NEW Tailwind class? It must be added here too. -->
+    <style id="tailwind-static">*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.visible{visibility:visible}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0px}.bottom-4{bottom:1rem}.left-0{left:0px}.left-4{left:1rem}.right-3{right:0.75rem}.right-4{right:1rem}.top-1{top:0.25rem}.top-3{top:0.75rem}.z-0{z-index:0}.z-10{z-index:10}.z-20{z-index:20}.z-30{z-index:30}.z-40{z-index:40}.my-2{margin-top:0.5rem;margin-bottom:0.5rem}.my-auto{margin-top:auto;margin-bottom:auto}.mb-1{margin-bottom:0.25rem}.mb-2{margin-bottom:0.5rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.mt-2{margin-top:0.5rem}.mt-9{margin-top:2.25rem}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-full{height:100%}.min-h-\[110px\]{min-height:110px}.w-52{width:13rem}.w-full{width:100%}.max-w-xl{max-width:36rem}.shrink{flex-shrink:1}.-rotate-12{--tw-rotate:-12deg;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.rotate-12{--tw-rotate:12deg;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.transform{transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes bounce{0%, 100%{transform:translateY(-25%);animation-timing-function:cubic-bezier(0.8,0,1,1)}50%{transform:none;animation-timing-function:cubic-bezier(0,0,0.2,1)}}.animate-bounce{animation:bounce 1s infinite}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite}.cursor-crosshair{cursor:crosshair}.cursor-not-allowed{cursor:not-allowed}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;user-select:none}.resize{resize:both}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.grid-cols-5{grid-template-columns:repeat(5, minmax(0, 1fr))}.flex-row{flex-direction:row}.flex-col{flex-direction:column}.items-center{align-items:center}.items-stretch{align-items:stretch}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-4{gap:1rem}.gap-8{gap:2rem}.overflow-hidden{overflow:hidden}.rounded{border-radius:0.25rem}.border{border-width:1px}.border-2{border-width:2px}.border-4{border-width:4px}.border-slate-600{--tw-border-opacity:1;border-color:rgb(71 85 105 / var(--tw-border-opacity, 1))}.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 65 85 / var(--tw-border-opacity, 1))}.border-white{--tw-border-opacity:1;border-color:rgb(255 255 255 / var(--tw-border-opacity, 1))}.border-yellow-400{--tw-border-opacity:1;border-color:rgb(250 204 21 / var(--tw-border-opacity, 1))}.border-yellow-600{--tw-border-opacity:1;border-color:rgb(202 138 4 / var(--tw-border-opacity, 1))}.bg-black\/80{background-color:rgb(0 0 0 / 0.8)}.bg-black\/90{background-color:rgb(0 0 0 / 0.9)}.bg-blue-500{--tw-bg-opacity:1;background-color:rgb(59 130 246 / var(--tw-bg-opacity, 1))}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105 / var(--tw-bg-opacity, 1))}.bg-green-500{--tw-bg-opacity:1;background-color:rgb(34 197 94 / var(--tw-bg-opacity, 1))}.bg-red-500{--tw-bg-opacity:1;background-color:rgb(239 68 68 / var(--tw-bg-opacity, 1))}.bg-rose-700{--tw-bg-opacity:1;background-color:rgb(190 18 60 / var(--tw-bg-opacity, 1))}.bg-sky-700{--tw-bg-opacity:1;background-color:rgb(3 105 161 / var(--tw-bg-opacity, 1))}.bg-slate-700{--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-slate-900\/50{background-color:rgb(15 23 42 / 0.5)}.bg-slate-900\/80{background-color:rgb(15 23 42 / 0.8)}.bg-slate-900\/90{background-color:rgb(15 23 42 / 0.9)}.bg-slate-950{--tw-bg-opacity:1;background-color:rgb(2 6 23 / var(--tw-bg-opacity, 1))}.bg-slate-950\/95{background-color:rgb(2 6 23 / 0.95)}.bg-yellow-400{--tw-bg-opacity:1;background-color:rgb(250 204 21 / var(--tw-bg-opacity, 1))}.bg-yellow-500{--tw-bg-opacity:1;background-color:rgb(234 179 8 / var(--tw-bg-opacity, 1))}.p-1{padding:0.25rem}.p-3{padding:0.75rem}.p-4{padding:1rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-8{padding-left:2rem;padding-right:2rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.text-center{text-align:center}.text-right{text-align:right}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[10px\]{font-size:10px}.text-\[8px\]{font-size:8px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.tracking-wider{letter-spacing:0.05em}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36 / var(--tw-text-opacity, 1))}.text-black{--tw-text-opacity:1;color:rgb(0 0 0 / var(--tw-text-opacity, 1))}.text-blue-500{--tw-text-opacity:1;color:rgb(59 130 246 / var(--tw-text-opacity, 1))}.text-cyan-300{--tw-text-opacity:1;color:rgb(103 232 249 / var(--tw-text-opacity, 1))}.text-cyan-400{--tw-text-opacity:1;color:rgb(34 211 238 / var(--tw-text-opacity, 1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153 / var(--tw-text-opacity, 1))}.text-green-400{--tw-text-opacity:1;color:rgb(74 222 128 / var(--tw-text-opacity, 1))}.text-green-500{--tw-text-opacity:1;color:rgb(34 197 94 / var(--tw-text-opacity, 1))}.text-pink-400{--tw-text-opacity:1;color:rgb(244 114 182 / var(--tw-text-opacity, 1))}.text-pink-500{--tw-text-opacity:1;color:rgb(236 72 153 / var(--tw-text-opacity, 1))}.text-red-500{--tw-text-opacity:1;color:rgb(239 68 68 / var(--tw-text-opacity, 1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-yellow-300{--tw-text-opacity:1;color:rgb(253 224 71 / var(--tw-text-opacity, 1))}.text-yellow-400{--tw-text-opacity:1;color:rgb(250 204 21 / var(--tw-text-opacity, 1))}.opacity-40{opacity:0.4}.shadow{--tw-shadow:0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color), 0 1px 2px -1px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.outline-none{outline:2px solid transparent;outline-offset:2px}.outline{outline-style:solid}.blur{--tw-blur:blur(8px);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.drop-shadow-\[0_2px_0_rgba\(255\2c 255\2c 255\2c 0\.8\)\]{--tw-drop-shadow:drop-shadow(0 2px 0 rgba(255,255,255,0.8));filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.drop-shadow-\[0_4px_0_rgba\(0\2c 0\2c 0\2c 1\)\]{--tw-drop-shadow:drop-shadow(0 4px 0 rgba(0,0,0,1));filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.drop-shadow-md{--tw-drop-shadow:drop-shadow(0 4px 3px rgb(0 0 0 / 0.07)) drop-shadow(0 2px 2px rgb(0 0 0 / 0.06));filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.hover\:scale-105:hover{--tw-scale-x:1.05;--tw-scale-y:1.05;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:scale-110:hover{--tw-scale-x:1.1;--tw-scale-y:1.1;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:bg-slate-700:hover{--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}</style>
+</head>
+<body>
+    <!-- Page background: pixel snowy forest, one canvas per sky -->
+    <canvas id="page-bg-night" class="page-bg" data-html2canvas-ignore="true"></canvas>
+    <canvas id="page-bg-dusk" class="page-bg" data-html2canvas-ignore="true"></canvas>
+    <canvas id="page-bg-twilight" class="page-bg" data-html2canvas-ignore="true"></canvas>
+
+
+    <!-- Main Arcade Cabinet Frame -->
+    <div id="arcade-screen" class="flex flex-col justify-between p-4 relative select-none">
+
+        <!-- Christmas Lights Header Garland -->
+        <div class="absolute top-1 left-0 w-full flex justify-between px-4 z-40 pointer-events-none">
+            <div class="garland-light bg-red-500 text-red-500" style="animation-delay: 0s;"></div>
+            <div class="garland-light bg-green-500 text-green-500" style="animation-delay: 0.3s;"></div>
+            <div class="garland-light bg-yellow-400 text-yellow-400" style="animation-delay: 0.6s;"></div>
+            <div class="garland-light bg-blue-500 text-blue-500" style="animation-delay: 0.9s;"></div>
+            <div class="garland-light bg-red-500 text-red-500" style="animation-delay: 0.2s;"></div>
+            <div class="garland-light bg-green-500 text-green-500" style="animation-delay: 0.5s;"></div>
+            <div class="garland-light bg-yellow-400 text-yellow-400" style="animation-delay: 0.8s;"></div>
+            <div class="garland-light bg-blue-500 text-blue-500" style="animation-delay: 1.1s;"></div>
+        </div>
+
+        <!-- Top Right Controls: Screenshot + Audio (excluded from screenshots) -->
+        <div class="absolute top-3 right-3 z-40 flex gap-2" data-html2canvas-ignore="true">
+            <button id="screenshot-btn" onclick="takeScreenshot(event)" class="text-xs bg-slate-800 border-2 border-white px-2 py-1 hover:bg-slate-700" title="Screenshot">
+                📸 SHOT
+            </button>
+            <button id="sound-toggle" onclick="toggleSound()" class="text-xs bg-slate-800 border-2 border-white px-2 py-1 hover:bg-slate-700">
+                🔊 BGM: OFF
+            </button>
+        </div>
+
+        <!-- Screenshot Flash & Toast (excluded from screenshots) -->
+        <div id="camera-flash" data-html2canvas-ignore="true"></div>
+        <div id="screenshot-toast" data-html2canvas-ignore="true" class="text-[10px] bg-emerald-600 border-2 border-white px-3 py-2">
+            📸 SAVED!
+        </div>
+
+        <!-- Welcome Screen Pixel Scenery (night sky, moon, trees) -->
+        <canvas id="welcome-canvas" width="800" height="600" class="absolute inset-0 w-full h-full z-0 pointer-events-none"></canvas>
+
+        <!-- Canvas Background Snow particles -->
+        <canvas id="snow-canvas" class="absolute inset-0 z-0 pointer-events-none"></canvas>
+
+        <!-- ==================== SCREEN 1: WELCOME SCREEN ==================== -->
+        <div id="screen-welcome" class="relative z-10 flex flex-col items-center justify-center h-full text-center p-4">
+            <button class="about-btn" onclick="toggleAbout(true)" data-html2canvas-ignore="true">ⓘ 制作について</button>
+            <div class="text-2xl text-yellow-300 mb-2 leading-snug drop-shadow-[0_4px_0_rgba(0,0,0,1)]">
+                🎄 Marry <span class="text-red-500 font-bold drop-shadow-[0_2px_0_rgba(255,255,255,0.8)]">X</span>mas 🎄<br>Stone Special Night
+            </div>
+            <p class="text-[10px] text-emerald-400 mb-6 leading-relaxed">
+                PLAN AN UNFORGETTABLE MOONLIGHT PROPOSAL!
+            </p>
+
+            <!-- Decorative Pixel Rocket & Cross Cookies Preview -->
+            <div class="flex gap-8 mb-8 items-center justify-center">
+                <!-- Rocket Shaped Cookie Preview -->
+                <div class="flex flex-col items-center">
+                    <canvas id="rocket-cookie-preview" width="88" height="104" class="filter drop-shadow-md transform -rotate-12 hover:scale-110 transition"></canvas>
+                </div>
+
+                <!-- Pixel heart with stepped 8-bit hop -->
+                <canvas id="pixel-heart" width="44" height="40" class="pixel-hop"></canvas>
+
+                <!-- Cross Shaped Cookie Preview -->
+                <div class="flex flex-col items-center">
+                    <canvas id="cross-cookie-preview" width="96" height="96" class="filter drop-shadow-md transform rotate-12 hover:scale-110 transition"></canvas>
+                </div>
+            </div>
+
+            <button onclick="startGame()" class="pixel-btn pixel-btn-green start-btn text-sm px-8 py-3">
+                <span class="start-arrow">▶</span>LET'S DESIGN!
+            </button>
+        </div>
+
+        <!-- About notice (opened from the welcome screen; excluded from screenshots) -->
+        <div id="about-modal" role="dialog" aria-modal="true" onclick="if (event.target === this) toggleAbout(false)" data-html2canvas-ignore="true">
+            <div class="about-panel">
+                <h2>制作について</h2>
+                <p>本作は vibe coding で制作しました。<br>制作時、原作や他の方の画像は AI に提供していません。</p>
+                <p class="about-key">描いた絵がアップロード・収集されたり、<br>AI に使用されたりすることはありません。</p>
+                <p>安心して、おいしそうなジンジャーブレッドを描いてね！</p>
+                <button onclick="toggleAbout(false)" class="pixel-btn pixel-btn-green">とじる</button>
+            </div>
+        </div>
+
+        <!-- ==================== SCREEN 2: DRAW GINGERBREAD MAN ==================== -->
+        <div id="screen-draw" class="relative z-10 hidden flex-col h-full items-center justify-between py-2">
+            <!-- Header Title -->
+            <div id="draw-header" class="text-xs text-yellow-300 text-center tracking-wider mt-9">
+                DESIGN <span class="text-green-400">SENKU</span> GINGERBREAD
+            </div>
+
+            <!-- Main Workspace: Canvas + Controls -->
+            <div class="flex flex-row items-stretch justify-center gap-4 my-auto w-full px-4">
+
+                <!-- Left Tools Panel -->
+                <div class="flex flex-col justify-between gap-1.5 bg-slate-900/90 px-3 py-2.5 rounded border-2 border-slate-600 text-[10px]">
+                    <span class="text-amber-400 font-bold">ROAST COLOR:</span>
+                    <!-- Filled per gingerbread from GB_PALETTES -->
+                    <div id="roast-swatches" class="flex gap-1.5 mb-1"></div>
+
+                    <span class="text-pink-400 font-bold">POSE:</span>
+                    <div class="flex flex-col gap-1 mb-1">
+                        <div class="flex gap-1"><button onclick="setPose('cheer')" id="pose-cheer" class="pose-btn"><canvas width="28" height="32"></canvas></button><button onclick="setPose('stand')" id="pose-stand" class="pose-btn"><canvas width="28" height="32"></canvas></button><button onclick="setPose('hug')" id="pose-hug" class="pose-btn"><canvas width="28" height="32"></canvas></button></div>
+                        <div class="flex gap-1"><button onclick="setPose('cheerB')" id="pose-cheerB" class="pose-btn"><canvas width="28" height="32"></canvas></button><button onclick="setPose('standB')" id="pose-standB" class="pose-btn"><canvas width="28" height="32"></canvas></button><button onclick="setPose('hugB')" id="pose-hugB" class="pose-btn"><canvas width="28" height="32"></canvas></button></div>
+                    </div>
+
+                    <span class="text-cyan-400 font-bold">ICING COLOR:</span>
+                    <!-- Filled per gingerbread from GB_PALETTES -->
+                    <div id="icing-swatches" class="grid grid-cols-4 gap-1 mb-1"></div>
+
+                    <span class="text-green-400 font-bold">BRUSH SIZE:</span>
+                    <div class="flex gap-1">
+                        <button onclick="setBrushSize(4)" id="btn-brush-s" class="pixel-btn text-[8px] px-2 py-1 bg-slate-700">S</button>
+                        <button onclick="setBrushSize(8)" id="btn-brush-m" class="pixel-btn text-[8px] px-2 py-1 pixel-btn-yellow">M</button>
+                        <button onclick="setBrushSize(14)" id="btn-brush-l" class="pixel-btn text-[8px] px-2 py-1 bg-slate-700">L</button>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2">
+                        <button onclick="toggleEraser()" id="btn-eraser" class="pixel-btn text-[8px] px-2 py-1 bg-slate-700 w-full">ERASER</button>
+                        <button onclick="clearIcing()" class="pixel-btn text-[8px] px-2 py-1 bg-rose-700 w-full">CLEAR</button>
+                    </div>
+                    <!-- UNDO: same size as ERASER / CLEAR, centred -->
+                    <div class="flex justify-center">
+                        <button onclick="undoStroke()" id="btn-undo" class="pixel-btn text-[8px] px-2 py-1 bg-sky-700" style="width: calc((100% - 0.5rem) / 2);">UNDO</button>
+                    </div>
+                </div>
+
+                <!-- Center Drawing Canvas Area -->
+                <div class="relative flex flex-col items-center justify-between">
+                    <div class="relative border-4 border-yellow-600 bg-slate-950 rounded p-1 shadow-inner">
+                        <canvas id="drawing-canvas" width="280" height="320" class="cursor-crosshair bg-slate-900/50"></canvas>
+                    </div>
+                    <!-- Name Input -->
+                    <div class="mt-2 flex items-center gap-2">
+                        <label class="text-[10px] text-yellow-300">CALL HIM:</label>
+                        <input type="text" id="gb-name-input" maxlength="10" value="石神千空" title="Click to rename"
+                               class="bg-slate-900 border-2 border-white px-2 py-1 text-center cjk-name-md text-green-400 w-52 outline-none">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom buttons: PREV STAGE (only on the XENO page) + NEXT STAGE -->
+            <div class="flex gap-4 mb-2">
+                <button id="btn-prev-stage" onclick="backToFirstGingerbread()" class="pixel-btn pixel-btn-green text-xs px-6 py-2 hidden">
+                    <span style="display:inline-block;transform:scaleX(-1)">➔</span> PREV STAGE
+                </button>
+                <button onclick="finishDrawingCurrent()" class="pixel-btn pixel-btn-green text-xs px-6 py-2">
+                    NEXT STAGE ➔
+                </button>
+            </div>
+        </div>
+
+        <!-- ==================== SCREEN 3: PROPOSAL SETUP ==================== -->
+        <div id="screen-setup" class="relative z-10 hidden flex-col items-center justify-between h-full py-4 text-center">
+            <div class="text-sm text-yellow-300">PROPOSAL SETUP</div>
+
+            <!-- Preview Both Characters -->
+            <div class="flex items-center justify-center gap-8 my-2">
+                <div id="card-gb1" onclick="selectProposer(1)" class="pixel-box p-3 bg-slate-900 cursor-pointer flex flex-col items-center transition hover:scale-105 border-4 border-yellow-400">
+                    <span class="cjk-name text-emerald-400 mb-1" id="preview-name-1">石神千空</span>
+                    <canvas id="preview-canvas-1" width="120" height="140" class="border border-slate-700 bg-slate-950"></canvas>
+                    <span id="role-tag-1" class="text-[8px] mt-2 bg-yellow-500 text-black px-2 py-0.5 rounded font-bold">PROPOSER</span>
+                </div>
+
+                <div class="text-pink-500 text-2xl font-bold animate-pulse">💍</div>
+
+                <div id="card-gb2" onclick="selectProposer(2)" class="pixel-box p-3 bg-slate-900 cursor-pointer flex flex-col items-center transition hover:scale-105 border-2 border-slate-600">
+                    <span class="cjk-name text-white mb-1" id="preview-name-2">Dr.X</span>
+                    <canvas id="preview-canvas-2" width="120" height="140" class="border border-slate-700 bg-slate-950"></canvas>
+                    <span id="role-tag-2" class="text-[8px] mt-2 bg-slate-700 text-slate-300 px-2 py-0.5 rounded">PARTNER</span>
+                </div>
+            </div>
+
+            <!-- Select Gift -->
+            <div class="w-full max-w-xl bg-slate-900/80 p-3 rounded border-2 border-slate-600">
+                <div class="text-[10px] text-cyan-300 mb-2">CHOOSE A PROPOSAL GIFT:</div>
+                <div class="grid grid-cols-5 gap-2">
+                    <button onclick="selectGift('rocket')" id="gift-rocket" class="pixel-btn text-[10px] px-1 py-2 flex flex-col items-center gap-1 pixel-btn-yellow">
+                        <span class="text-base">🚀</span>
+                        <span>ROCKET</span>
+                    </button>
+                    <button onclick="selectGift('diamond')" id="gift-diamond" class="pixel-btn text-[10px] px-1 py-2 flex flex-col items-center gap-1 bg-slate-800">
+                        <span class="text-base">💎</span>
+                        <span>DIAMOND</span>
+                    </button>
+                    <button onclick="selectGift('moon')" id="gift-moon" class="pixel-btn text-[10px] px-1 py-2 flex flex-col items-center gap-1 bg-slate-800">
+                        <span class="text-base">🌙</span>
+                        <span>MOON</span>
+                    </button>
+                    <!-- Only when GINGER A (card #1) is the proposer -->
+                    <button onclick="selectGift('medusa')" id="gift-medusa" class="pixel-btn text-[10px] px-1 py-2 flex flex-col items-center gap-1 bg-slate-800">
+                        <canvas id="gift-icon-medusa" width="24" height="24"></canvas>
+                        <span>MEDUSA</span>
+                    </button>
+                    <!-- Only when GINGER B (card #2) is the proposer -->
+                    <button onclick="selectGift('bullet')" id="gift-bullet" class="pixel-btn text-[10px] px-1 py-2 flex flex-col items-center gap-1 bg-slate-800 hidden">
+                        <canvas id="gift-icon-bullet" width="24" height="24"></canvas>
+                        <span>BULLET</span>
+                    </button>
+                    <button onclick="selectGift('random')" id="gift-random" class="pixel-btn text-[10px] px-1 py-2 flex flex-col items-center gap-1 bg-slate-800">
+                        <span class="text-base">🎲</span>
+                        <span>RANDOM</span>
+                    </button>
+                </div>
+            </div>
+
+            <button onclick="startProposalAnimation()" class="pixel-btn pixel-btn-green text-xs px-8 py-3 animate-bounce">
+                START PROPOSAL CEREMONY!
+            </button>
+        </div>
+
+        <!-- ==================== SCREEN 4: ANIMATED PROPOSAL THEATRE ==================== -->
+        <div id="screen-animation" class="z-10 hidden flex-col justify-between h-full relative overflow-hidden">
+
+            <!-- Animated Stage Background Canvas -->
+            <canvas id="stage-canvas" width="800" height="420" class="absolute inset-0 w-full h-full z-0"></canvas>
+
+            <!-- Retro RPG Dialogue Textbox -->
+            <div class="absolute bottom-4 left-4 right-4 z-20 pixel-box bg-slate-950/95 p-4 border-4 border-white min-h-[110px] flex flex-col justify-between shadow-2xl">
+                <div id="dialogue-speaker" class="cjk-name-md text-yellow-400 mb-1">NAME:</div>
+                <div class="cjk-dialogue text-white" id="dialogue-text">
+                    ...<span class="cursor"></span>
+                </div>
+                <div id="dialogue-prompt" class="text-[8px] text-emerald-400 text-right mt-2 hidden animate-pulse">
+                    [CLICK ANYWHERE TO CONTINUE]
+                </div>
+            </div>
+
+            <!-- End Overlay Banner -->
+            <div id="end-banner" class="absolute inset-0 bg-black/80 z-30 hidden flex-col items-center justify-center gap-4 text-center backdrop-blur-sm">
+                <div class="text-2xl text-yellow-300 animate-bounce leading-relaxed drop-shadow-[0_4px_0_rgba(0,0,0,1)]">
+                    🎉 JUST MARRIED 🎉<br><span class="text-lg text-pink-400">HAPPY HOLIDAYS!</span>
+                </div>
+                <div class="flex gap-4">
+                    <button onclick="replayProposal()" class="pixel-btn pixel-btn-yellow text-xs px-4 py-2">
+                        REPLAY ANIMATION
+                    </button>
+                    <button onclick="resetGame()" class="pixel-btn pixel-btn-green text-xs px-4 py-2">
+                        NEW GAME
+                    </button>
+                </div>
+                <button onclick="openMemoryCard()" class="pixel-btn pixel-btn-blue text-xs px-6 py-2">
+                    💌 MEMORY CARD
+                </button>
+                <!-- Feedback (excluded from screenshots; stopPropagation: don't trigger the stage click) -->
+                <a class="feedback-link" href="https://wavebox.me/wave/98lkkb97gcwoaknd/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" data-html2canvas-ignore="true">💬 感想を送る</a>
+            </div>
+
+            <!-- Memory card preview -->
+            <div id="card-modal" class="absolute inset-0 bg-black/90 z-40 hidden flex-col items-center justify-center gap-4 text-center">
+                <img id="card-preview" alt="">
+                <div class="flex gap-4">
+                    <button onclick="saveMemoryCard()" class="pixel-btn pixel-btn-green text-xs px-6 py-2">SAVE CARD</button>
+                    <button onclick="closeMemoryCard()" class="pixel-btn pixel-btn-yellow text-xs px-6 py-2">BACK</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Phone held upright: suggest landscape -->
+    <div id="rotate-hint">
+        <div class="phone"></div>
+        <div class="cjk-name-lg text-yellow-300">スマホを横向きにしてね</div>
+        <div class="text-[10px] text-slate-300 leading-relaxed">ROTATE YOUR PHONE<br>FOR THE BEST EXPERIENCE</div>
+        <button onclick="dismissRotateHint()" class="pixel-btn pixel-btn-green text-[10px] px-4 py-2 mt-2">CONTINUE ANYWAY</button>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        /* ==================== GIFTS & PROPOSAL SCRIPTS (edit dialogue here) ====================
+           【台詞編輯說明】
+           - 火箭 / 鑽戒 / 月亮：依「誰求婚」各有一組
+                 1: [ ... ]  ← 第一隻薑餅人（石神千空）求婚時的台詞
+                 2: [ ... ]  ← 第二隻薑餅人（Dr.X）求婚時的台詞
+           - 梅杜莎 / 子彈：只有一組（梅杜莎只有第一隻能選，子彈只有第二隻能選）
+           - speaker: 'proposer' = 求婚者說的，'partner' = 被求婚者說的
+           - {proposer} / {partner} 會自動換成兩隻薑餅人的名字
+           - gift: true  = 求婚者跪下、禮物出現的那一句（每組只標一句）
+           - 最後一句會自動放煙火；只改反引號 ` ` 裡面的字                                       */
+        const GIFT_LIST = ['rocket', 'diamond', 'moon', 'medusa', 'bullet'];
+        const GIFT_ONLY_FOR = { medusa: 1, bullet: 2 }; // 1 = 第一隻（石神千空）求婚, 2 = 第二隻（Dr.X）求婚
+
+        const GIFT_SCRIPTS = {
+            /* ---------- 🚀 火箭 ---------- */
+            rocket: {
+                1: [ // 第一隻（石神千空）求婚
+                    { speaker: 'proposer', text: `よぉ、{partner}！今日はクリスマスイブだな。天気はいいが、ここ数日は雪が降りそうだ。` },
+                    { speaker: 'proposer', text: `なぁ{partner}、出会って……3745回目のクリスマスだ。楽しみじゃねぇと言ったら100億%ウソになる。昔は石の世界で一緒にロケットを作ってたな。` },
+                    { speaker: 'proposer', text: `そういや、あー、テメーに 🚀 ROCKET を一機作ってやった。今度チャンスがあったら、一緒に宇宙を見に行こうぜ。`, gift: true },
+                    { speaker: 'partner',  text: `おやおや、{proposer}、それはプロポーズかい？実にエレガントだ。喜んで受けよう 🚀🩶` }
+                ],
+                2: [ // 第二隻（Dr.X）求婚
+                    { speaker: 'proposer', text: `{partner}、今夜のために、私はすべての launch window を計算した。` },
+                    { speaker: 'proposer', text: `結論はこうだ——どの軌道の終点にも、君が私の隣にいる。` },
+                    { speaker: 'proposer', text: `だから{partner}、この 🚀 ROCKET を受け取って、永遠に私のそばにいてくれ。私と結婚してくれるかい？`, gift: true },
+                    { speaker: 'partner',  text: `{proposer}、テメーにそこまで言われちゃあ、答えは決まってんだろ——100億%問題ねぇ！ 🚀💚` }
+                ]
+            },
+            /* ---------- 💎 鑽戒 ---------- */
+            diamond: {
+                1: [ // 第一隻（石神千空）求婚
+                    { speaker: 'proposer', text: `{partner}……メデューサの装置の中にあった、ダイヤモンドのへき開面を覚えてるか？` },
+                    { speaker: 'proposer', text: `あ？なんでそんな話をするのかって？クリスマスイブだからな、ちょっと言っときたくて……` },
+                    { speaker: 'proposer', text: `この 💎 FOREVER DIAMOND は、チェルシーが見つけた天然ダイヤだ。テメーなら気に入ると思うぜ。`, gift: true },
+                    { speaker: 'partner',  text: `おお、実にエレガントだ。だが{proposer}、意図が見え見えだよ。BUT YES, I DO. 🩶✨` }
+                ],
+                2: [ // 第二隻（Dr.X）求婚
+                    { speaker: 'proposer', text: `{partner}、ダイヤモンドなど、巨大な圧力を受けた炭素にすぎない。` },
+                    { speaker: 'proposer', text: `だが実にエレガントだ。見るたびに、南米で過ごしたあの日々を思い出す。` },
+                    { speaker: 'proposer', text: `この 💎 DIAMOND は、人に頼んで作らせたものだ。{partner}、私と結婚してくれるかい？`, gift: true },
+                    { speaker: 'partner',  text: `ずいぶん古風だな、{proposer}のおっさん。じゃ、遠慮なくもらっとくぜ 💎💚` }
+                ]
+            },
+            /* ---------- 🌙 月亮 ---------- */
+            moon: {
+                1: [ // 第一隻（石神千空）求婚
+                    { speaker: 'proposer', text: `{partner}、今夜が満月だって気づいてたか？` },
+                    { speaker: 'proposer', text: `月面着陸して WHY-MAN と交渉できたのは、お前の助けがあったからだ、{partner}。` },
+                    { speaker: 'proposer', text: `だから……この 🌙 MOON をプレゼントしようと思ってな。受け取ってくれるか？`, gift: true },
+                    { speaker: 'partner',  text: `おや、{proposer}、これはただの「クリスマスプレゼント」じゃないだろう？だが何であれ、喜んで受け取るよ。 🌙🩶` }
+                ],
+                2: [ // 第二隻（Dr.X）求婚
+                    { speaker: 'proposer', text: `{partner}、おや、今夜は満月だ。クリスマスイブと重なるとは、実にエレガントだね。` },
+                    { speaker: 'proposer', text: `こうして並んで、{partner}と同じ月を見上げるのも、すっかり当たり前になったようだ。` },
+                    { speaker: 'proposer', text: `🌙 今夜は月が綺麗ですね。`, gift: true },
+                    { speaker: 'partner',  text: `私にとっても最高に美しい月よ！⋯⋯唆るぜ、これは！ 🌙💚` }
+                ]
+            },
+            /* ---------- 🪨 梅杜莎（只有第一隻能選） ---------- */
+            medusa: [
+                { speaker: 'proposer', text: `{partner}、石の世界で俺がテメーに贈った、最初のプレゼントを覚えてるか？` },
+                { speaker: 'proposer', text: `やっぱりな。テメーの驚いた反応は、俺の予想と100億%ドンピシャだ。` },
+                { speaker: 'proposer', text: `今度は、この 🪨 MEDUSA 大先生で、お前を俺のタイムマシン計画に招待する。`, gift: true },
+                { speaker: 'partner',  text: `もちろんだ。未知への探求こそ、科学がくれる最高の贈り物だからね。{proposer}、YES I DO。 🪨🩶` }
+            ],
+            /* ---------- 🎯 子彈（只有第二隻能選） ---------- */
+            bullet: [
+                { speaker: 'proposer', text: `{partner}、石の世界で私が君に贈った、最初の「プレゼント」を覚えているかい？` },
+                { speaker: 'proposer', text: `あの科学者が君だと知ったとき、すべてが腑に落ちたよ。` },
+                { speaker: 'proposer', text: `あの 🎯 BULLET は、今思えば良い手土産とは言えないが、もしよければ……`, gift: true },
+                { speaker: 'partner',  text: `は？弾丸ってなんの話だ。{proposer}、テメーがくれたのはトウモロコシだろ？人類を復活させる、でけぇ贈り物だぜ！ 🎯💚` }
+            ]
+        };
+
+        /* ==================== COLOUR PALETTES PER GINGERBREAD (edit swatches here) ==================== */
+        const GB_PALETTES = {
+            1: { // GINGER A: warm East Asian skin tones
+                roast: [
+                    { c: '#F8DDB8', n: 'Porcelain' },
+                    { c: '#EFC9A0', n: 'Light Honey' },
+                    { c: '#DDB083', n: 'Warm Beige' },
+                    { c: '#C08B5C', n: 'Golden Tan' }
+                ],
+                icing: [
+                    { c: '#EF4444', n: 'Red' },
+                    { c: '#84CC16', n: 'Grass Green' },
+                    { c: '#16A34A', n: 'Green' },
+                    { c: '#000000', n: 'Black' },
+                    { c: '#FFFFFF', n: 'White' },
+                    { c: '#F472B6', n: 'Pink' },
+                    { c: '#FACC15', n: 'Yellow' },
+                    { c: '#C3B091', n: 'Khaki' }
+                ]
+            },
+            2: { // GINGER B: fair, pinkish skin tones
+                roast: [
+                    { c: '#FBE6DC', n: 'Fair' },
+                    { c: '#F5D0BE', n: 'Light Peach' },
+                    { c: '#E8B9A0', n: 'Rosy Beige' },
+                    { c: '#D29E82', n: 'Warm Medium' }
+                ],
+                icing: [
+                    { c: '#EF4444', n: 'Red' },
+                    { c: '#A855F7', n: 'Purple' },
+                    { c: '#9CA3AF', n: 'Gray' },
+                    { c: '#000000', n: 'Black' },
+                    { c: '#FFFFFF', n: 'White' },
+                    { c: '#F472B6', n: 'Pink' },
+                    { c: '#FACC15', n: 'Yellow' },
+                    { c: '#C3B091', n: 'Khaki' }
+                ]
+            }
+        };
+        const GB_DEFAULT_COLORS = { 1: '#EFC9A0', 2: '#F5D0BE' };
+
+        /* Global Application State */
+        const state = {
+            currentStep: 1, // 1: Welcome, 2: Draw GB1, 3: Draw GB2, 4: Setup, 5: Animation
+            gb1: { name: "石神千空", color: GB_DEFAULT_COLORS[1], pose: "cheer", iceCanvas: null },
+            gb2: { name: "Dr.X", color: GB_DEFAULT_COLORS[2], pose: "cheer", iceCanvas: null },
+            proposerIndex: 1, // 1 for GB1, 2 for GB2
+            selectedGift: 'rocket',
+            currentColor: '#FFFFFF',
+            currentBrushSize: 8,
+            isEraser: false,
+            isDrawing: false,
+            audioCtx: null,
+            bgmPlaying: false
+        };
+
+        // DOM Element Reference
+        const snowCanvas = document.getElementById('snow-canvas');
+        const snowCtx = snowCanvas.getContext('2d');
+        const drawCanvas = document.getElementById('drawing-canvas');
+        const drawCtx = drawCanvas.getContext('2d');
+        const stageCanvas = document.getElementById('stage-canvas');
+        const stageCtx = stageCanvas.getContext('2d');
+
+        /* Audio Synthesizer (8-bit Web Audio API) */
+        function initAudio() {
+            if (!state.audioCtx) {
+                state.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+
+        function playSound(type) {
+            if (!state.audioCtx) return;
+            const ctx = state.audioCtx;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+
+            const now = ctx.currentTime;
+
+            if (type === 'click') {
+                osc.type = 'square';
+                osc.frequency.setValueAtTime(400, now);
+                osc.frequency.exponentialRampToValueAtTime(120, now + 0.08);
+                gain.gain.setValueAtTime(0.15, now);
+                gain.gain.linearRampToValueAtTime(0, now + 0.08);
+                osc.start(now);
+                osc.stop(now + 0.08);
+            } else if (type === 'draw') {
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(200 + Math.random() * 150, now);
+                gain.gain.setValueAtTime(0.05, now);
+                gain.gain.linearRampToValueAtTime(0, now + 0.04);
+                osc.start(now);
+                osc.stop(now + 0.04);
+            } else if (type === 'fanfare') {
+                const notes = [261.63, 329.63, 392.00, 523.25, 659.25];
+                notes.forEach((freq, idx) => {
+                    const noteOsc = ctx.createOscillator();
+                    const noteGain = ctx.createGain();
+                    noteOsc.type = 'square';
+                    noteOsc.frequency.setValueAtTime(freq, now + idx * 0.12);
+                    noteGain.gain.setValueAtTime(0.15, now + idx * 0.12);
+                    noteGain.gain.linearRampToValueAtTime(0, now + idx * 0.12 + 0.25);
+                    noteOsc.connect(noteGain);
+                    noteGain.connect(ctx.destination);
+                    noteOsc.start(now + idx * 0.12);
+                    noteOsc.stop(now + idx * 0.12 + 0.25);
+                });
+            } else if (type === 'pop') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(300, now);
+                osc.frequency.exponentialRampToValueAtTime(800, now + 0.1);
+                gain.gain.setValueAtTime(0.2, now);
+                gain.gain.linearRampToValueAtTime(0, now + 0.1);
+                osc.start(now);
+                osc.stop(now + 0.1);
+            } else if (type === 'shutter') {
+                // 8-bit camera shutter: quick high blip then low click
+                osc.type = 'square';
+                osc.frequency.setValueAtTime(1200, now);
+                osc.frequency.setValueAtTime(300, now + 0.05);
+                gain.gain.setValueAtTime(0.15, now);
+                gain.gain.linearRampToValueAtTime(0, now + 0.12);
+                osc.start(now);
+                osc.stop(now + 0.12);
+            }
+        }
+
+        // BGM Loop Generator
+        let bgmTimer = null;
+        function toggleSound() {
+            initAudio();
+            state.bgmPlaying = !state.bgmPlaying;
+            document.getElementById('sound-toggle').innerText = state.bgmPlaying ? "🔊 BGM: ON" : "🔇 BGM: OFF";
+
+            if (state.bgmPlaying) {
+                playBGMSequence();
+            } else {
+                if (bgmTimer) clearTimeout(bgmTimer);
+            }
+        }
+
+        function playBGMSequence() {
+            if (!state.bgmPlaying) return;
+            const ctx = state.audioCtx;
+            const now = ctx.currentTime;
+
+            const melody = [
+                {f: 329.63, d: 0.2}, {f: 329.63, d: 0.2}, {f: 329.63, d: 0.4},
+                {f: 329.63, d: 0.2}, {f: 329.63, d: 0.2}, {f: 329.63, d: 0.4},
+                {f: 329.63, d: 0.2}, {f: 392.00, d: 0.2}, {f: 261.63, d: 0.2}, {f: 293.66, d: 0.2},
+                {f: 329.63, d: 0.6}
+            ];
+
+            let delay = 0;
+            melody.forEach(note => {
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'square';
+                osc.frequency.setValueAtTime(note.f, now + delay);
+                gain.gain.setValueAtTime(0.04, now + delay);
+                gain.gain.linearRampToValueAtTime(0, now + delay + note.d - 0.05);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(now + delay);
+                osc.stop(now + delay + note.d);
+                delay += note.d;
+            });
+
+            bgmTimer = setTimeout(playBGMSequence, delay * 1000 + 400);
+        }
+
+        /* ==================== SAVE IMAGE ====================
+           SHOT pictures and memory cards are normal downloads: they go to the browser's Downloads folder,
+           with no folder picker or permission prompt. */
+        function saveImageBlob(blob, filename) {
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url; a.download = filename;
+            document.body.appendChild(a); a.click(); a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }
+        function showSavedToast() {
+            const toast = document.getElementById('screenshot-toast');
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 1200);
+        }
+        const fileStamp = () => {
+            const d = new Date(), p2 = n => String(n).padStart(2, '0');
+            return `${d.getFullYear()}${p2(d.getMonth() + 1)}${p2(d.getDate())}-${p2(d.getHours())}${p2(d.getMinutes())}${p2(d.getSeconds())}`;
+        };
+
+        /* ==================== SCREENSHOT ==================== */
+        let isCapturing = false;
+        const screenNames = { 1: 'welcome', 2: 'design-1', 3: 'design-2', 4: 'setup', 5: 'proposal' };
+
+        async function takeScreenshot(e) {
+            if (e) e.stopPropagation(); // don't advance dialogue on the proposal screen
+            if (isCapturing) return;
+            if (typeof html2canvas === 'undefined') {
+                alert('Screenshot library failed to load. Please check your internet connection.');
+                return;
+            }
+            isCapturing = true;
+            initAudio();
+            playSound('shutter');
+
+            const screen = document.getElementById('arcade-screen');
+            try {
+                const shot = await html2canvas(screen, {
+                    backgroundColor: '#050b14',
+                    scale: 2,
+                    useCORS: true,
+                    logging: false,
+                    onclone: doc => { doc.getElementById('arcade-screen').style.transform = 'none'; } // capture at full size
+                });
+
+                // Flash after capture so the flash itself is never in the picture
+                const flash = document.getElementById('camera-flash');
+                flash.classList.remove('flash');
+                void flash.offsetWidth; // restart animation
+                flash.classList.add('flash');
+
+                const filename = `gingerbread-${screenNames[state.currentStep] || 'screen'}-${fileStamp()}.png`;
+                const blob = await new Promise(res => shot.toBlob(res, 'image/png'));
+                saveImageBlob(blob, filename);
+                showSavedToast();
+            } catch (err) {
+                console.error('Screenshot failed:', err);
+                alert('Screenshot failed, please try again.');
+            } finally {
+                isCapturing = false;
+            }
+        }
+
+        /* ==================== PAGE BACKGROUND (outside the game screen) ====================
+           Pixel snowy forest. Night by default; during the proposal it fades to match the dusk / twilight sky.
+           One still canvas per sky, stacked, so changing sky is only an opacity fade. */
+        const PAGE_SKIES = {
+            night:    { sky: ['#070b18', '#0f1530', '#1e2250'], stars: 1,   far: '#101a36', near: '#15223f', snow: '#33415f', rim: '#4b5b7e' },
+            dusk:     { sky: ['#110e2a', '#47201b', '#84471f'], stars: 0.5, far: '#26121c', near: '#331a20', snow: '#584350', rim: '#86686a' },
+            twilight: { sky: ['#110e2c', '#391650', '#6b3272'], stars: 0.8, far: '#1c0f34', near: '#271443', snow: '#4b406e', rim: '#786798' }
+        };
+        function drawPageBackground() {
+            const P = 4, W = Math.ceil(window.innerWidth / P), H = Math.ceil(window.innerHeight / P), ground = H - 20;
+            Object.entries(PAGE_SKIES).forEach(([key, c]) => {
+                const cvs = document.getElementById(`page-bg-${key}`);
+                cvs.width = W; cvs.height = H;
+                cvs.style.width = `${W * P}px`; cvs.style.height = `${H * P}px`;
+                const g = cvs.getContext('2d');
+                const rand = seededRandom(7); // same seed: stars and trees line up in every sky
+                const px = (x, y, w, h, color) => { g.fillStyle = color; g.fillRect(Math.round(x), Math.round(y), w, h); };
+
+                const sky = g.createLinearGradient(0, 0, 0, H);
+                c.sky.forEach((color, i) => sky.addColorStop(i / (c.sky.length - 1), color));
+                g.fillStyle = sky;
+                g.fillRect(0, 0, W, H);
+
+                g.globalAlpha = c.stars;
+                for (let i = 0; i < W * H / 420; i++) px(rand() * W, rand() * H * 0.75, 1, 1, ['#334166', '#475985', '#7f8fb5'][Math.floor(rand() * 3)]);
+                for (let i = 0; i < 9; i++) {
+                    const x = Math.floor(rand() * W), y = Math.floor(rand() * H * 0.7);
+                    px(x - 1, y, 3, 1, '#8fa0c8'); px(x, y - 1, 1, 3, '#8fa0c8');
+                }
+                g.globalAlpha = 1;
+
+                const tree = (x, baseY, h, color) => {
+                    for (let y = 0; y < h; y++) {
+                        const tier = y / h * 3;
+                        const half = Math.round((Math.floor(tier) * 0.55 + (tier % 1) + 0.15) * h * 0.13);
+                        px(x - half, baseY - h + y, half * 2 + 1, 1, color);
+                    }
+                };
+                for (let x = 0; x < W; x += 17 + rand() * 9) tree(Math.floor(x), ground + 3, Math.floor(20 + rand() * 16), c.far);
+                for (let x = 5; x < W; x += 29 + rand() * 16) tree(Math.floor(x), ground + 5, Math.floor(28 + rand() * 18), c.near);
+
+                for (let x = 0; x < W; x++) {
+                    const y = ground + Math.round(Math.sin(x / 23) * 2 + Math.sin(x / 9));
+                    px(x, y, 1, H - y, c.snow);
+                    px(x, y, 1, 2, c.rim);
+                }
+            });
+        }
+        function setPageSky(key) { // night and snowyNight both use the night forest
+            ['dusk', 'twilight'].forEach(k => document.getElementById(`page-bg-${k}`).classList.toggle('show', k === key));
+        }
+        window.addEventListener('resize', drawPageBackground);
+
+        /* ==================== BACKGROUND SNOW EFFECT ==================== */
+        const snowflakes = Array.from({ length: 45 }, () => ({
+            x: Math.random() * 800,
+            y: Math.random() * 600,
+            size: Math.random() * 3 + 2,
+            speed: Math.random() * 0.8 + 0.4
+        }));
+
+        function renderSnow() {
+            snowCanvas.width = 800;
+            snowCanvas.height = 600;
+            snowCtx.clearRect(0, 0, 800, 600);
+            snowCtx.fillStyle = '#FFFFFF';
+
+            snowflakes.forEach(flake => {
+                flake.y += flake.speed;
+                if (flake.y > 600) flake.y = -5;
+                snowCtx.fillRect(Math.floor(flake.x), Math.floor(flake.y), Math.floor(flake.size), Math.floor(flake.size));
+            });
+            requestAnimationFrame(renderSnow);
+        }
+
+        /* ==================== CUTE GINGERBREAD TEMPLATE & SHAPES ==================== */
+
+        // Gingerbread silhouette, in a 280x320 design space centred on (0, 0)
+        // Poses: arm elevation in degrees (positive = raised, negative = lowered), as seen on screen
+        // Each pose also has its own facial expression (face)
+        // Two body shapes (A = classic slim cookie, B = round chubby), each with 3 poses = 6 choices
+        const GB_POSES = {
+            cheer:  { label: 'CHEER', shape: 'A', left: 35,  right: 35,  face: 'grin' },   // arms up, happy squint
+            stand:  { label: 'STAND', shape: 'A', left: -32, right: -32, face: 'smile' },  // arms down & slightly out
+            hug:    { label: 'HUG',   shape: 'A', left: 0,   right: 0,   face: 'wink' },   // arms straight out
+            cheerB: { label: 'CHEER', shape: 'B', left: 40,  right: 40,  face: 'grin' },
+            standB: { label: 'STAND', shape: 'B', left: -32, right: -32, face: 'smile' },
+            hugB:   { label: 'HUG',   shape: 'B', left: 0,   right: 0,   face: 'wink' }
+        };
+        // dy shifts the whole figure so every shape stands on the same feet line
+        const GB_SHAPES = {
+            A: { // classic: round head with a neck, slim body widening to the hips, splayed legs
+                head: { x: 0, y: -96, r: 48 }, blur: 4, dy: 0,
+                body: c => { c.moveTo(-44, -28); c.quadraticCurveTo(-44, -56, -18, -56); c.lineTo(18, -56); c.quadraticCurveTo(44, -56, 44, -28); c.lineTo(52, 44); c.lineTo(-52, 44); c.closePath(); },
+                arm: { x: 40, y: -26, len: 54, r1: 22, r2: 23 },
+                leg: { x: 24, y: 40, len: 76, r1: 26, r2: 27, splay: 0.42 }
+            },
+            B: { // chubby: big round head, round tummy, short plump limbs
+                head: { x: 0, y: -84, r: 56 }, blur: 5, dy: 13,
+                body: c => c.ellipse(0, 10, 58, 56, 0, 0, Math.PI * 2),
+                arm: { x: 46, y: -14, len: 38, r1: 25, r2: 24 },
+                leg: { x: 26, y: 48, len: 48, r1: 29, r2: 29, splay: 0.32 }
+            }
+        };
+        const gbShapeOf = pose => GB_SHAPES[(GB_POSES[pose] || GB_POSES.cheer).shape];
+        const GB_ORIGIN_X = 140, GB_ORIGIN_Y = 166; // design (0,0) inside the 280x320 silhouette canvas
+        // Figure is drawn at GB_FIGURE_SCALE inside its canvas, anchored at the feet (design y = GB_FEET_Y),
+        // so the feet stay put and there is extra headroom above the head for drawing hair.
+        const GB_FIGURE_SCALE = 0.86, GB_FEET_Y = 136;
+
+        // Tapered limb = circle at the joint + circle at the tip + the band between them
+        function gbTaper(px, py, angle, len, r1, r2) {
+            const ex = px + Math.cos(angle) * len, ey = py + Math.sin(angle) * len;
+            const nx = -Math.sin(angle), ny = Math.cos(angle);
+            return [
+                c => c.arc(px, py, r1, 0, Math.PI * 2),
+                c => c.arc(ex, ey, r2, 0, Math.PI * 2),
+                c => {
+                    c.moveTo(px + nx * r1, py + ny * r1);
+                    c.lineTo(ex + nx * r2, ey + ny * r2);
+                    c.lineTo(ex - nx * r2, ey - ny * r2);
+                    c.lineTo(px - nx * r1, py - ny * r1);
+                    c.closePath();
+                }
+            ];
+        }
+
+        function gbParts(pose) {
+            const p = GB_POSES[pose] || GB_POSES.cheer;
+            const sh = GB_SHAPES[p.shape], a = sh.arm, l = sh.leg;
+            const rad = d => d * Math.PI / 180;
+            return [
+                c => c.arc(sh.head.x, sh.head.y, sh.head.r, 0, Math.PI * 2),              // head
+                sh.body,                                                                 // body
+                ...gbTaper(-a.x, a.y, Math.PI + rad(p.left), a.len, a.r1, a.r2),         // left arm
+                ...gbTaper(a.x, a.y, -rad(p.right), a.len, a.r1, a.r2),                  // right arm
+                ...gbTaper(-l.x, l.y, Math.PI / 2 + l.splay, l.len, l.r1, l.r2),         // left leg
+                ...gbTaper(l.x, l.y, Math.PI / 2 - l.splay, l.len, l.r1, l.r2)           // right leg
+            ];
+        }
+
+        // Separable box blur on a float alpha map (3 passes ≈ gaussian)
+        function gbBoxBlur(src, W, H, r) {
+            const tmp = new Float32Array(W * H), out = new Float32Array(W * H);
+            const win = 2 * r + 1;
+            const cx = v => Math.min(W - 1, Math.max(0, v)), cy = v => Math.min(H - 1, Math.max(0, v));
+            for (let y = 0; y < H; y++) {
+                const o = y * W;
+                let s = 0;
+                for (let x = -r; x <= r; x++) s += src[o + cx(x)];
+                for (let x = 0; x < W; x++) {
+                    tmp[o + x] = s / win;
+                    s += src[o + cx(x + r + 1)] - src[o + cx(x - r)];
+                }
+            }
+            for (let x = 0; x < W; x++) {
+                let s = 0;
+                for (let y = -r; y <= r; y++) s += tmp[cy(y) * W + x];
+                for (let y = 0; y < H; y++) {
+                    out[y * W + x] = s / win;
+                    s += tmp[cy(y + r + 1) * W + x] - tmp[cy(y - r) * W + x];
+                }
+            }
+            return out;
+        }
+
+        // Smooth, seamless silhouette (outline + dough colour), cached per pose & colour
+        const gbSilhouetteCache = {};
+        function getGingerbreadSilhouette(pose, bodyColor) {
+            const key = `${pose}|${bodyColor}`;
+            if (gbSilhouetteCache[key]) return gbSilhouetteCache[key];
+            const W = 280, H = 320;
+            const mk = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; return c; };
+
+            // 1. Hard union of all parts
+            const raw = mk(), rc = raw.getContext('2d');
+            rc.translate(GB_ORIGIN_X, GB_ORIGIN_Y + gbShapeOf(pose).dy);
+            rc.fillStyle = '#000';
+            gbParts(pose).forEach(part => { rc.beginPath(); part(rc); rc.fill(); });
+
+            // 2. Blur + threshold = "melted" joints: no shoulders, soft curves everywhere
+            const img = rc.getImageData(0, 0, W, H);
+            let a = new Float32Array(W * H);
+            for (let i = 0; i < W * H; i++) a[i] = img.data[i * 4 + 3] / 255;
+            for (let pass = 0; pass < 3; pass++) a = gbBoxBlur(a, W, H, gbShapeOf(pose).blur);
+            for (let i = 0; i < W * H; i++) {
+                const v = Math.max(0, Math.min(1, (a[i] - 0.5) * 14 + 0.5)); // soft edge = anti-aliased
+                img.data[i * 4] = img.data[i * 4 + 1] = img.data[i * 4 + 2] = 0;
+                img.data[i * 4 + 3] = Math.round(v * 255);
+            }
+            const mask = mk();
+            mask.getContext('2d').putImageData(img, 0, 0);
+
+            // 3. Dough colour only (no outline)
+            const body = mk(), bc = body.getContext('2d');
+            bc.drawImage(mask, 0, 0);
+            bc.globalCompositeOperation = 'source-in';
+            bc.fillStyle = bodyColor;
+            bc.fillRect(0, 0, W, H);
+
+            gbSilhouetteCache[key] = body;
+            return body;
+        }
+
+        function isLightColor(hex) {
+            const n = parseInt(hex.replace('#', ''), 16);
+            const r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+            return (0.299 * r + 0.587 * g + 0.114 * b) / 255 > 0.62; // skin tones: chocolate eyes unless dough is fairly dark
+        }
+
+        // Draw cute gingerbread base: outline, cookie colour, icing face & buttons
+        // faceErase (optional): 280x320 mask of areas the eraser has wiped; the default face is hidden there.
+        // The cookie body itself is never affected.
+        function drawGingerbreadBase(ctx, width, height, bodyColor, pose = 'cheer', faceErase = null) {
+            const scale = width / 280;
+            const face = (GB_POSES[pose] || GB_POSES.cheer).face;
+            const toDesignSpace = c => {
+                c.translate(width / 2, height / 2 + 6 * scale + GB_FEET_Y * (1 - GB_FIGURE_SCALE) * scale);
+                c.scale(scale * GB_FIGURE_SCALE, scale * GB_FIGURE_SCALE);
+            };
+            // Faces are authored for head (0,-96) r48; fit them to this shape's head
+            const shape = gbShapeOf(pose);
+            const toFaceSpace = c => {
+                toDesignSpace(c);
+                const k = shape.head.r / 48;
+                c.translate(shape.head.x, shape.head.y + shape.dy);
+                c.scale(k, k);
+                c.translate(0, 96);
+            };
+
+            // 1+2. Cached smooth silhouette: dark outline + cookie colour
+            ctx.save();
+            toDesignSpace(ctx);
+            ctx.drawImage(getGingerbreadSilhouette(pose, bodyColor), -GB_ORIGIN_X, -GB_ORIGIN_Y);
+            ctx.restore();
+
+            // 3. Default face (white dot eyes + pink mouth) on its own erasable layer
+            if (!faceErase) {
+                ctx.save();
+                toFaceSpace(ctx);
+                drawGingerbreadFace(ctx, face);
+                ctx.restore();
+                return;
+            }
+            const fc = document.createElement('canvas');
+            fc.width = width; fc.height = height;
+            const f = fc.getContext('2d');
+            f.save();
+            toFaceSpace(f);
+            drawGingerbreadFace(f, face);
+            f.restore();
+            f.globalCompositeOperation = 'destination-out'; // punch out erased areas
+            f.drawImage(faceErase, 0, 0, width, height);
+            ctx.drawImage(fc, 0, 0);
+        }
+
+        function getOrCreateFaceErase(gb) {
+            if (!gb.faceErase) {
+                gb.faceErase = document.createElement('canvas');
+                gb.faceErase.width = 280;
+                gb.faceErase.height = 320;
+            }
+            return gb.faceErase;
+        }
+
+        // Piped chocolate-icing face: round dot eyes + thick U smile, with a soft shadow and glossy highlight
+        const GB_FACE_ICING = '#5C3217';
+        function drawGingerbreadFace(ctx, face) {
+            const col = GB_FACE_ICING;
+            const pipeDot = (x, y, r) => {
+                ctx.fillStyle = 'rgba(80,40,10,0.22)'; ctx.beginPath(); ctx.arc(x + 0.8, y + 1.8, r, 0, Math.PI * 2); ctx.fill();
+                ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+                ctx.fillStyle = 'rgba(255,255,255,0.55)'; ctx.beginPath(); ctx.ellipse(x - r * 0.3, y - r * 0.35, r * 0.32, r * 0.22, -0.5, 0, Math.PI * 2); ctx.fill();
+            };
+            const pipeLine = (path, w) => {
+                ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+                ctx.save(); ctx.translate(0.8, 1.8); ctx.strokeStyle = 'rgba(80,40,10,0.22)'; ctx.lineWidth = w; ctx.beginPath(); path(); ctx.stroke(); ctx.restore();
+                ctx.strokeStyle = col; ctx.lineWidth = w; ctx.beginPath(); path(); ctx.stroke();
+                ctx.save(); ctx.translate(-w * 0.15, -w * 0.25); ctx.strokeStyle = 'rgba(255,255,255,0.45)'; ctx.lineWidth = w * 0.28; ctx.beginPath(); path(); ctx.stroke(); ctx.restore();
+            };
+            const smileU = () => { ctx.moveTo(-25, -84); ctx.quadraticCurveTo(-2, -62, 25, -87); };
+            const winkSmile = () => { ctx.moveTo(-22, -84); ctx.quadraticCurveTo(0, -66, 24, -90); };
+            const happyEye = x => () => ctx.arc(x, -101, 8, 1.1 * Math.PI, 1.9 * Math.PI); // closed "^" eye
+
+            if (face === 'grin') {            // CHEER
+                pipeLine(happyEye(-20), 7); pipeLine(happyEye(20), 7); pipeLine(smileU, 8);
+            } else if (face === 'wink') {     // HUG
+                pipeDot(-20, -104, 9); pipeLine(happyEye(20), 7); pipeLine(winkSmile, 8);
+            } else {                          // STAND
+                pipeDot(-20, -104, 9); pipeDot(20, -104, 9); pipeLine(smileU, 8);
+            }
+        }
+
+        /* ==================== PIXEL COOKIES (WELCOME SCREEN) ==================== */
+
+        // Builds an 8-bit cookie: dark outline, baked rim, shading, speckles, optional piping + icing decorations
+        function buildPixelCookie({ W, H, P, shape, colors, decorate, piping, seed }) {
+            const m = document.createElement('canvas');
+            m.width = W; m.height = H;
+            const mc = m.getContext('2d');
+            mc.fillStyle = '#000';
+            shape(mc);
+            const data = mc.getImageData(0, 0, W, H).data;
+            const inside = (x, y) => x >= 0 && y >= 0 && x < W && y < H && data[(y * W + x) * 4 + 3] > 127;
+            const isRim = (x, y) => inside(x, y) && (!inside(x - 1, y) || !inside(x + 1, y) || !inside(x, y - 1) || !inside(x, y + 1));
+            const isInner = (x, y) => inside(x, y) && !isRim(x, y) && (isRim(x - 1, y) || isRim(x + 1, y) || isRim(x, y - 1) || isRim(x, y + 1));
+
+            const cvs = document.createElement('canvas');
+            cvs.width = W * P; cvs.height = H * P;
+            const g = cvs.getContext('2d');
+            const rand = seededRandom(seed);
+
+            for (let y = 0; y < H; y++) {
+                for (let x = 0; x < W; x++) {
+                    let c = null;
+                    if (inside(x, y)) {
+                        if (isRim(x, y)) {
+                            c = colors.rim;
+                        } else {
+                            c = colors.base;
+                            if (isRim(x - 1, y) || isRim(x, y - 1)) c = colors.light;      // top-left highlight
+                            else if (isRim(x + 1, y) || isRim(x, y + 1)) c = colors.shade; // bottom-right shade
+                            if (rand() < 0.08) c = colors.speckle;                          // baked texture
+                            if (piping && isInner(x, y)) c = piping;                        // piped icing border
+                            const d = decorate ? decorate(x, y) : null;
+                            if (d) c = d;
+                        }
+                    } else {
+                        for (let oy = -1; oy <= 1 && !c; oy++) {
+                            for (let ox = -1; ox <= 1; ox++) {
+                                if (inside(x + ox, y + oy)) { c = colors.outline; break; }
+                            }
+                        }
+                    }
+                    if (c) {
+                        g.fillStyle = c;
+                        g.fillRect(x * P, y * P, P, P);
+                    }
+                }
+            }
+            return cvs;
+        }
+
+        function paintCookie(canvasId, cookieCanvas) {
+            const canvas = document.getElementById(canvasId);
+            const ctx = canvas.getContext('2d');
+            ctx.imageSmoothingEnabled = false;
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.drawImage(cookieCanvas, Math.round((canvas.width - cookieCanvas.width) / 2), Math.round((canvas.height - cookieCanvas.height) / 2));
+        }
+
+        /* Rocket Cookie (vanilla dough, red nose & fins, porthole window, icing flame) */
+        function drawRocketCookie(canvasId) {
+            const cookie = buildPixelCookie({
+                W: 22, H: 26, P: 4, seed: 7,
+                colors: { base: '#FFF3D6', light: '#FFFBEF', shade: '#F2DDB0', rim: '#D9B277', speckle: '#EAD2A0', outline: '#2A1508' },
+                shape: g => {
+                    g.beginPath();
+                    g.moveTo(11, 2); g.quadraticCurveTo(17, 7, 16, 17); g.lineTo(6, 17); g.quadraticCurveTo(5, 7, 11, 2);
+                    g.fill();
+                    g.beginPath(); g.moveTo(6.5, 11); g.lineTo(2, 18); g.lineTo(2, 20); g.lineTo(6.5, 17); g.fill();
+                    g.beginPath(); g.moveTo(15.5, 11); g.lineTo(20, 18); g.lineTo(20, 20); g.lineTo(15.5, 17); g.fill();
+                    g.fillRect(8, 17, 6, 2);
+                    g.beginPath(); g.moveTo(8.5, 19); g.lineTo(13.5, 19); g.lineTo(11, 24.5); g.fill();
+                },
+                decorate: (x, y) => {
+                    const cx = x + 0.5 - 11, cy = y + 0.5;
+                    if (cy < 7) return cx < -1 ? '#F87171' : '#EF4444';                    // nose cone
+                    const dw = Math.hypot(cx, cy - 10.5);
+                    if (dw <= 1.8) return (cx < -0.3 && cy < 10.4) ? '#BFDBFE' : '#3B82F6'; // window glass
+                    if (dw <= 2.9) return '#F8FAFC';                                       // window trim
+                    if (cy > 14 && cy < 15.2) return (x % 2) ? '#EC4899' : '#F9A8D4';     // pink band
+                    if ((cx < -4.6 || cx > 4.6) && cy > 11 && cy < 20) return '#EF4444';   // fins
+                    if (cy >= 17 && cy < 19) return '#94A3B8';                             // nozzle
+                    if (cy >= 19) return (cy > 21 && Math.abs(cx) < 1) ? '#F97316' : '#FACC15'; // flame
+                    return null;
+                }
+            });
+            paintCookie(canvasId, cookie);
+        }
+
+        /* Cross Cookie (✖️): golden brown dough, white piping, sprinkles, flower center */
+        function drawCrossCookie(canvasId) {
+            const sprinkles = { '7,7': '#EF4444', '16,7': '#22C55E', '7,16': '#3B82F6', '16,16': '#FACC15' };
+            const cookie = buildPixelCookie({
+                W: 24, H: 24, P: 4, seed: 9,
+                colors: { base: '#C0702A', light: '#D98B45', shade: '#A35D22', rim: '#8A4A17', speckle: '#9A531C', outline: '#2A1508' },
+                piping: '#FFFBEB',
+                shape: g => {
+                    g.save();
+                    g.translate(12, 12);
+                    g.rotate(Math.PI / 4);
+                    g.beginPath();
+                    g.roundRect(-10, -3.2, 20, 6.4, 3.2);
+                    g.roundRect(-3.2, -10, 6.4, 20, 3.2);
+                    g.fill();
+                    g.restore();
+                },
+                decorate: (x, y) => {
+                    const d = Math.hypot(x + 0.5 - 12, y + 0.5 - 12);
+                    if (d <= 1.4) return '#EC4899';
+                    if (d <= 2.6) return '#FFFFFF';
+                    return sprinkles[`${x},${y}`] || null;
+                }
+            });
+            paintCookie(canvasId, cookie);
+        }
+
+        /* ==================== WELCOME SCREEN PIXEL SCENERY ==================== */
+        const welcomeCanvas = document.getElementById('welcome-canvas');
+        const welcomeCtx = welcomeCanvas.getContext('2d');
+        let welcomeAnim = null;
+
+        const welcomeStars = Array.from({ length: 60 }, () => ({
+            x: Math.random() * 800,
+            y: Math.random() * 340,
+            alpha: Math.random(),
+            big: Math.random() < 0.15,
+            phase: Math.random() * Math.PI * 2
+        }));
+        const welcomeClouds = [
+            { x: 120, y: 150, speed: 0.006, alpha: 0.7 },
+            { x: 600, y: 40, speed: 0.004, alpha: 0.5 },
+            { x: 900, y: 230, speed: 0.008, alpha: 0.6 }
+        ];
+        // Built lazily on first render (tree palette constants are defined further down the script)
+        const WELCOME_FAR_TREE_SPOTS = [
+            { x: 30, P: 3, seed: 201 }, { x: 140, P: 2, seed: 202 }, { x: 250, P: 3, seed: 203 },
+            { x: 330, P: 2, seed: 204 }, { x: 470, P: 2, seed: 205 }, { x: 545, P: 3, seed: 206 },
+            { x: 660, P: 2, seed: 207 }, { x: 780, P: 3, seed: 208 }
+        ];
+        let welcomeFarTrees = null;
+        const welcomeMounds = [
+            { x: 0, w: 30, h: 3 }, { x: 150, w: 22, h: 2 }, { x: 260, w: 34, h: 3 },
+            { x: 440, w: 26, h: 2 }, { x: 560, w: 32, h: 3 }, { x: 720, w: 24, h: 2 }
+        ];
+        const welcomeGlints = Array.from({ length: 18 }, () => ({
+            x: Math.floor(Math.random() * 200) * 4,
+            y: 488 + Math.floor(Math.random() * 25) * 4,
+            phase: Math.random() * Math.PI * 2
+        }));
+
+        function renderWelcomeScene() {
+            if (state.currentStep !== 1) { welcomeAnim = null; return; }
+            const ctx = welcomeCtx;
+            const t = Date.now();
+            const sp = getStageSprites();
+            ctx.imageSmoothingEnabled = false;
+
+            // Night sky
+            const sky = ctx.createLinearGradient(0, 0, 0, 480);
+            SKY_THEMES.night.stops.forEach(([pos, color]) => sky.addColorStop(pos, color));
+            ctx.fillStyle = sky;
+            ctx.fillRect(0, 0, 800, 480);
+
+            // Twinkling stars (some with pixel sparkle cross)
+            welcomeStars.forEach(s => {
+                const a = 0.35 + 0.65 * Math.abs(Math.sin(t / 900 + s.phase));
+                if (s.big && a > 0.8) {
+                    drawPixelSparkle(ctx, Math.round(s.x), Math.round(s.y), 2, `rgba(255, 255, 255, ${a})`);
+                } else {
+                    ctx.fillStyle = `rgba(255, 255, 255, ${a * s.alpha})`;
+                    ctx.fillRect(Math.round(s.x), Math.round(s.y), 3, 3);
+                }
+            });
+
+            // Moon + drifting clouds
+            ctx.drawImage(sp.moon.canvas, 690 - sp.moon.center, 90 - sp.moon.center);
+            welcomeClouds.forEach(c => {
+                ctx.globalAlpha = c.alpha;
+                ctx.drawImage(sp.clouds.night.canvas, Math.round(((c.x + t * c.speed) % 1000) - 150), c.y);
+            });
+            ctx.globalAlpha = 1;
+
+            // Far tree silhouettes
+            if (!welcomeFarTrees) {
+                welcomeFarTrees = WELCOME_FAR_TREE_SPOTS.map(f => ({ x: f.x, sprite: buildTreeSprite(f.P, 'far', {}, f.seed) }));
+            }
+            welcomeFarTrees.forEach(ft => drawPixelTree(ctx, ft.sprite, ft.x, 480, t));
+
+            // Snowy ground with pixel drifts
+            ctx.fillStyle = '#cbd5e1';
+            ctx.fillRect(0, 470, 800, 130);
+            ctx.fillStyle = '#f8fafc';
+            ctx.fillRect(0, 480, 800, 120);
+            welcomeMounds.forEach(m => {
+                for (let i = 0; i < m.h; i++) {
+                    const inset = (i + 1) * 4 * 2;
+                    ctx.fillStyle = i === m.h - 1 ? '#ffffff' : '#f1f5f9';
+                    ctx.fillRect(m.x + inset, 470 - (i + 1) * 4, m.w * 4 - inset * 2, 4 + (i + 1) * 4);
+                }
+            });
+
+            // Snow glints
+            welcomeGlints.forEach(gl => {
+                if (Math.sin(t / 400 + gl.phase) > 0.85) {
+                    ctx.fillStyle = '#bae6fd';
+                    ctx.fillRect(gl.x, gl.y, 3, 3);
+                }
+            });
+
+            // Easter egg: message pressed into the snow, letter by letter like footprints
+            drawSnowMessage(ctx, t);
+
+            // Foreground decorated Christmas trees framing the title
+            drawPixelTree(ctx, sp.bigTreeA, 78, 560, t);
+            drawPixelTree(ctx, sp.smallTree, 185, 572, t);
+            drawPixelTree(ctx, sp.smallTree, 615, 572, t);
+            drawPixelTree(ctx, sp.bigTreeB, 722, 562, t);
+
+            welcomeAnim = requestAnimationFrame(renderWelcomeScene);
+        }
+
+        /* ---------- Snow message easter egg ---------- */
+        const SNOW_MESSAGE = 'SENXEN FOREVER!!';
+        const PIXEL_FONT = { // 5x7 bitmaps
+            S: ['01111', '10000', '10000', '01110', '00001', '00001', '11110'],
+            E: ['11111', '10000', '10000', '11110', '10000', '10000', '11111'],
+            N: ['10001', '11001', '10101', '10011', '10001', '10001', '10001'],
+            X: ['10001', '10001', '01010', '00100', '01010', '10001', '10001'],
+            F: ['11111', '10000', '10000', '11110', '10000', '10000', '10000'],
+            O: ['01110', '10001', '10001', '10001', '10001', '10001', '01110'],
+            R: ['11110', '10001', '10001', '11110', '10100', '10010', '10001'],
+            V: ['10001', '10001', '10001', '10001', '10001', '01010', '00100'],
+            '!': ['00100', '00100', '00100', '00100', '00100', '00000', '00100'],
+            ' ': ['00000', '00000', '00000', '00000', '00000', '00000', '00000']
+        };
+        const SNOW_MSG = {
+            P: 3,                 // pixel size
+            y: 528,               // top of the text on the snow
+            step: 220,            // ms between letters
+            hold: 1600,           // ms fully written
+            fade: 800,            // ms fade out
+            gap: 700              // ms blank before repeating
+        };
+
+        function drawSnowMessage(ctx, t) {
+            const { P, y, step, hold, fade, gap } = SNOW_MSG;
+            const chars = [...SNOW_MESSAGE];
+            const adv = 6 * P;                                   // 5px glyph + 1px spacing
+            const x0 = Math.round(400 - (chars.length * adv - P) / 2);
+            const writeTime = chars.length * step;
+            const cycle = writeTime + hold + fade + gap;
+            const e = t % cycle;
+
+            // Overall fade-out after the hold
+            let alpha = 1;
+            if (e > writeTime + hold) alpha = Math.max(0, 1 - (e - writeTime - hold) / fade);
+            if (alpha <= 0) return;
+
+            const shown = Math.min(chars.length, Math.floor(e / step));   // letters fully pressed
+            ctx.save();
+            ctx.globalAlpha = alpha;
+
+            chars.forEach((ch, i) => {
+                const cx = x0 + i * adv;
+                if (i < shown) {
+                    // Letter pressed into snow: soft shadow pixel + lighter rim below it
+                    const glyph = PIXEL_FONT[ch] || PIXEL_FONT[' '];
+                    const pressIn = Math.min(1, (e - i * step) / 150); // quick fade-in per letter
+                    ctx.globalAlpha = alpha * pressIn;
+                    glyph.forEach((row, gy) => {
+                        [...row].forEach((bit, gx) => {
+                            if (bit !== '1') return;
+                            const px = cx + gx * P, py = y + gy * P;
+                            ctx.fillStyle = '#ffffff';
+                            ctx.fillRect(px, py + 1, P, P);        // bright rim
+                            ctx.fillStyle = '#94a3b8';
+                            ctx.fillRect(px, py, P, P);            // pressed shadow
+                        });
+                    });
+                } else if (i === shown && ch !== ' ' && e < writeTime) {
+                    // Little pair of footprints where the next letter is about to appear
+                    ctx.globalAlpha = alpha * 0.8;
+                    ctx.fillStyle = '#a5b4c8';
+                    const left = (i % 2 === 0);
+                    ctx.fillRect(cx + P, y + (left ? 2 : 4) * P, P, P * 2);
+                    ctx.fillRect(cx + 3 * P, y + (left ? 4 : 2) * P, P, P * 2);
+                }
+            });
+            ctx.restore();
+        }
+
+        function startWelcomeScene() {
+            welcomeCanvas.classList.remove('hidden');
+            if (!welcomeAnim) renderWelcomeScene();
+        }
+
+        function getOrCreateIceCanvas(gb) {
+            if (!gb.iceCanvas) {
+                gb.iceCanvas = document.createElement('canvas');
+                gb.iceCanvas.width = 280;
+                gb.iceCanvas.height = 320;
+            }
+            return gb.iceCanvas;
+        }
+
+        function refreshDrawCanvas() {
+            const currentGB = state.currentStep === 2 ? state.gb1 : state.gb2;
+            drawCtx.clearRect(0, 0, drawCanvas.width, drawCanvas.height);
+            // 1. Draw immutable gingerbread base
+            drawGingerbreadBase(drawCtx, 280, 320, currentGB.color, currentGB.pose, currentGB.faceErase);
+            // 2. Draw icing layer on top
+            if (currentGB.iceCanvas) {
+                drawCtx.drawImage(currentGB.iceCanvas, 0, 0);
+            }
+            updateUndoButton();
+            // 3. Keep the pose picker highlight in sync with whichever gingerbread is being designed
+            Object.keys(GB_POSES).forEach(p => {
+                document.getElementById(`pose-${p}`).classList.toggle('selected', p === currentGB.pose);
+            });
+        }
+
+        function setPose(pose) {
+            initAudio();
+            playSound('click');
+            const currentGB = state.currentStep === 2 ? state.gb1 : state.gb2;
+            currentGB.pose = pose;
+            refreshDrawCanvas();
+        }
+
+        function drawPoseThumbnails() {
+            Object.keys(GB_POSES).forEach(p => {
+                const cvs = document.querySelector(`#pose-${p} canvas`);
+                const ctx = cvs.getContext('2d');
+                ctx.clearRect(0, 0, cvs.width, cvs.height);
+                drawGingerbreadBase(ctx, cvs.width, cvs.height, '#C0702A', p);
+            });
+        }
+
+        function setCookieColor(color) {
+            initAudio();
+            playSound('click');
+            const currentGB = state.currentStep === 2 ? state.gb1 : state.gb2;
+            currentGB.color = color;
+            document.querySelectorAll('.roast-dot').forEach(dot => {
+                dot.classList.toggle('selected', dot.getAttribute('data-color') === color);
+            });
+            refreshDrawCanvas();
+        }
+
+        // Fill the ROAST and ICING swatches with the palette of the gingerbread being designed
+        function renderPalettes() {
+            const idx = state.currentStep === 2 ? 1 : 2;
+            const pal = GB_PALETTES[idx];
+            const gb = idx === 1 ? state.gb1 : state.gb2;
+
+            document.getElementById('roast-swatches').innerHTML = pal.roast.map(r =>
+                `<button onclick="setCookieColor('${r.c}')" class="roast-dot${gb.color === r.c ? ' selected' : ''}" style="background:${r.c}" data-color="${r.c}"></button>`
+            ).join('');
+
+            // Keep the current icing colour if this palette has it, otherwise fall back to white
+            if (!pal.icing.some(i => i.c === state.currentColor)) state.currentColor = '#FFFFFF';
+            document.getElementById('icing-swatches').innerHTML = pal.icing.map(i =>
+                `<div onclick="setIcingColor('${i.c}')" class="color-dot${!state.isEraser && state.currentColor === i.c ? ' selected' : ''}" style="background:${i.c}" data-color="${i.c}"></div>`
+            ).join('');
+        }
+
+        function setIcingColor(color) {
+            initAudio();
+            playSound('click');
+            state.currentColor = color;
+            state.isEraser = false;
+            document.querySelectorAll('.color-dot').forEach(dot => {
+                dot.classList.toggle('selected', dot.getAttribute('data-color') === color);
+            });
+            document.getElementById('btn-eraser').classList.remove('pixel-btn-yellow');
+        }
+
+        function setBrushSize(size) {
+            initAudio();
+            playSound('click');
+            state.currentBrushSize = size;
+            document.getElementById('btn-brush-s').className = size === 4 ? "pixel-btn text-[8px] px-2 py-1 pixel-btn-yellow" : "pixel-btn text-[8px] px-2 py-1 bg-slate-700";
+            document.getElementById('btn-brush-m').className = size === 8 ? "pixel-btn text-[8px] px-2 py-1 pixel-btn-yellow" : "pixel-btn text-[8px] px-2 py-1 bg-slate-700";
+            document.getElementById('btn-brush-l').className = size === 14 ? "pixel-btn text-[8px] px-2 py-1 pixel-btn-yellow" : "pixel-btn text-[8px] px-2 py-1 bg-slate-700";
+        }
+
+        function toggleEraser() {
+            initAudio();
+            playSound('click');
+            state.isEraser = !state.isEraser;
+            document.getElementById('btn-eraser').classList.toggle('pixel-btn-yellow', state.isEraser);
+            // Only one active tool is highlighted: eraser OR the current icing colour
+            document.querySelectorAll('.color-dot').forEach(dot => {
+                dot.classList.toggle('selected', !state.isEraser && dot.getAttribute('data-color') === state.currentColor);
+            });
+        }
+
+        /* ---------- UNDO: snapshots of icing + face-eraser layers, per gingerbread ---------- */
+        const UNDO_LIMIT = 20;
+        const copyLayer = cvs => {
+            if (!cvs) return null;
+            const c = document.createElement('canvas');
+            c.width = cvs.width; c.height = cvs.height;
+            c.getContext('2d').drawImage(cvs, 0, 0);
+            return c;
+        };
+        // Call right before something changes the drawing (new stroke, CLEAR)
+        function pushUndo(gb) {
+            gb.undoStack = gb.undoStack || [];
+            gb.undoStack.push({ ice: copyLayer(gb.iceCanvas), faceErase: copyLayer(gb.faceErase) });
+            if (gb.undoStack.length > UNDO_LIMIT) gb.undoStack.shift();
+        }
+        function undoStroke() {
+            initAudio();
+            const currentGB = state.currentStep === 2 ? state.gb1 : state.gb2;
+            const snap = currentGB.undoStack && currentGB.undoStack.pop();
+            if (!snap) return;
+            playSound('click');
+            currentGB.iceCanvas = snap.ice;
+            currentGB.faceErase = snap.faceErase;
+            refreshDrawCanvas();
+        }
+        function updateUndoButton() {
+            const currentGB = state.currentStep === 2 ? state.gb1 : state.gb2;
+            const empty = !(currentGB.undoStack && currentGB.undoStack.length);
+            const btn = document.getElementById('btn-undo');
+            btn.disabled = empty;
+            btn.classList.toggle('opacity-40', empty);
+            btn.classList.toggle('cursor-not-allowed', empty);
+        }
+
+        function clearIcing() {
+            initAudio();
+            playSound('click');
+            const currentGB = state.currentStep === 2 ? state.gb1 : state.gb2;
+            pushUndo(currentGB); // CLEAR can be undone
+            if (currentGB.iceCanvas) {
+                const iceCtx = currentGB.iceCanvas.getContext('2d');
+                iceCtx.clearRect(0, 0, 280, 320);
+            }
+            // CLEAR also restores the default face
+            if (currentGB.faceErase) {
+                currentGB.faceErase.getContext('2d').clearRect(0, 0, 280, 320);
+            }
+            refreshDrawCanvas();
+        }
+
+        /* Drawing Interaction Handler */
+        function getCanvasCoords(e) {
+            const rect = drawCanvas.getBoundingClientRect();
+            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+            const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+            return {
+                x: Math.floor((clientX - rect.left) * (drawCanvas.width / rect.width)),
+                y: Math.floor((clientY - rect.top) * (drawCanvas.height / rect.height))
+            };
+        }
+
+        function drawPixel(e) {
+            if (!state.isDrawing) return;
+            const pos = getCanvasCoords(e);
+            const currentGB = state.currentStep === 2 ? state.gb1 : state.gb2;
+            const iceCanvas = getOrCreateIceCanvas(currentGB);
+            const iceCtx = iceCanvas.getContext('2d');
+
+            if (state.isEraser) {
+                // Eraser wipes the icing layer AND the default face, never the gingerbread body
+                const ex = pos.x - state.currentBrushSize / 2, ey = pos.y - state.currentBrushSize / 2;
+                iceCtx.clearRect(ex, ey, state.currentBrushSize, state.currentBrushSize);
+                const eraseCtx = getOrCreateFaceErase(currentGB).getContext('2d');
+                eraseCtx.fillStyle = '#000';
+                eraseCtx.fillRect(ex, ey, state.currentBrushSize, state.currentBrushSize);
+            } else {
+                iceCtx.fillStyle = state.currentColor;
+                iceCtx.fillRect(
+                    Math.floor(pos.x - state.currentBrushSize / 2),
+                    Math.floor(pos.y - state.currentBrushSize / 2),
+                    state.currentBrushSize,
+                    state.currentBrushSize
+                );
+                playSound('draw');
+            }
+            refreshDrawCanvas();
+        }
+
+        // Canvas Input Listeners
+        const startStroke = () => { pushUndo(state.currentStep === 2 ? state.gb1 : state.gb2); state.isDrawing = true; };
+        drawCanvas.addEventListener('mousedown', (e) => { startStroke(); drawPixel(e); });
+        drawCanvas.addEventListener('mousemove', drawPixel);
+        window.addEventListener('mouseup', () => state.isDrawing = false);
+
+        drawCanvas.addEventListener('touchstart', (e) => { startStroke(); drawPixel(e); e.preventDefault(); });
+        drawCanvas.addEventListener('touchmove', (e) => { drawPixel(e); e.preventDefault(); });
+        window.addEventListener('touchend', () => state.isDrawing = false);
+
+        /* ==================== NAME FIELD: real caret parked after the last character ==================== */
+        const nameInputEl = document.getElementById('gb-name-input');
+        const IS_TOUCH = window.matchMedia('(pointer: coarse)').matches;
+
+        // Focus the name field with the caret at the end, so its blinking cursor hints "you can edit this"
+        function focusNameEnd() {
+            if (IS_TOUCH) return; // phones: focusing would pop the keyboard up after every stroke
+            nameInputEl.focus({ preventScroll: true });
+            const end = nameInputEl.value.length;
+            nameInputEl.setSelectionRange(end, end);
+        }
+
+        // Drawing on the canvas takes focus away; hand it back after each stroke (design screens only)
+        const refocusNameAfterStroke = () => {
+            if ((state.currentStep === 2 || state.currentStep === 3) && document.activeElement !== nameInputEl) {
+                focusNameEnd();
+            }
+        };
+        drawCanvas.addEventListener('mouseup', refocusNameAfterStroke);
+        drawCanvas.addEventListener('touchend', refocusNameAfterStroke);
+
+        /* ==================== FLOW CONTROLLERS ==================== */
+
+        function toggleAbout(open) {
+            initAudio();
+            playSound('click');
+            document.getElementById('about-modal').classList.toggle('show', open);
+        }
+
+        function startGame() {
+            initAudio();
+            playSound('click');
+            state.currentStep = 2;
+            welcomeCanvas.classList.add('hidden');
+            document.getElementById('screen-welcome').classList.add('hidden');
+            document.getElementById('screen-draw').classList.remove('hidden');
+            document.getElementById('screen-draw').classList.add('flex');
+
+            document.getElementById('draw-header').innerHTML = 'DESIGN <span class="text-green-400">SENKU</span> GINGERBREAD';
+            const nameInput1 = document.getElementById('gb-name-input');
+            nameInput1.value = state.gb1.name;
+            nameInput1.classList.add('text-green-400'); nameInput1.classList.remove('text-white'); // SENKU: green
+            document.getElementById('btn-prev-stage').classList.add('hidden');
+            focusNameEnd();
+            renderPalettes();
+            refreshDrawCanvas();
+        }
+
+        function finishDrawingCurrent() {
+            initAudio();
+            playSound('click');
+
+            if (state.currentStep === 2) {
+                // Save GB #1 Name
+                state.gb1.name = document.getElementById('gb-name-input').value.trim() || "石神千空";
+
+                // Move to GB #2
+                state.currentStep = 3;
+                document.getElementById('draw-header').innerHTML = 'DESIGN <span class="text-white">XENO</span> GINGERBREAD';
+                const nameInput2 = document.getElementById('gb-name-input');
+                nameInput2.value = state.gb2.name;
+                nameInput2.classList.add('text-white'); nameInput2.classList.remove('text-green-400'); // XENO: white
+                document.getElementById('btn-prev-stage').classList.remove('hidden');
+                focusNameEnd();
+                renderPalettes();
+                refreshDrawCanvas();
+            } else if (state.currentStep === 3) {
+                // Save GB #2 Name
+                state.gb2.name = document.getElementById('gb-name-input').value.trim() || "Dr.X";
+
+                // Move to Setup
+                setupProposalScreen();
+            }
+        }
+
+        // PREV STAGE on the XENO page: keep XENO's name & drawing, go back to editing SENKU
+        function backToFirstGingerbread() {
+            if (state.currentStep !== 3) return;
+            state.gb2.name = document.getElementById('gb-name-input').value.trim() || "Dr.X";
+            startGame();
+        }
+
+        function setupProposalScreen() {
+            state.currentStep = 4;
+            document.getElementById('screen-draw').classList.add('hidden');
+            document.getElementById('screen-draw').classList.remove('flex');
+            document.getElementById('screen-setup').classList.remove('hidden');
+            document.getElementById('screen-setup').classList.add('flex');
+
+            // Render Preview Canvas 1
+            document.getElementById('preview-name-1').innerText = state.gb1.name;
+            const p1 = document.getElementById('preview-canvas-1');
+            const p1Ctx = p1.getContext('2d');
+            p1Ctx.clearRect(0, 0, p1.width, p1.height);
+            drawGingerbreadBase(p1Ctx, 120, 140, state.gb1.color, state.gb1.pose, state.gb1.faceErase);
+            if (state.gb1.iceCanvas) {
+                p1Ctx.drawImage(state.gb1.iceCanvas, 0, 0, 120, 140);
+            }
+
+            // Render Preview Canvas 2
+            document.getElementById('preview-name-2').innerText = state.gb2.name;
+            const p2 = document.getElementById('preview-canvas-2');
+            const p2Ctx = p2.getContext('2d');
+            p2Ctx.clearRect(0, 0, p2.width, p2.height);
+            drawGingerbreadBase(p2Ctx, 120, 140, state.gb2.color, state.gb2.pose, state.gb2.faceErase);
+            if (state.gb2.iceCanvas) {
+                p2Ctx.drawImage(state.gb2.iceCanvas, 0, 0, 120, 140);
+            }
+
+            selectProposer(1);
+            selectGift('rocket');
+        }
+
+        function selectProposer(idx) {
+            initAudio();
+            playSound('click');
+            state.proposerIndex = idx;
+            const c1 = document.getElementById('card-gb1');
+            const c2 = document.getElementById('card-gb2');
+            const r1 = document.getElementById('role-tag-1');
+            const r2 = document.getElementById('role-tag-2');
+
+            if (idx === 1) {
+                c1.className = "pixel-box p-3 bg-slate-900 cursor-pointer flex flex-col items-center transition hover:scale-105 border-4 border-yellow-400";
+                c2.className = "pixel-box p-3 bg-slate-900 cursor-pointer flex flex-col items-center transition hover:scale-105 border-2 border-slate-600";
+                r1.className = "text-[8px] mt-2 bg-yellow-500 text-black px-2 py-0.5 rounded font-bold";
+                r1.innerText = "PROPOSER";
+                r2.className = "text-[8px] mt-2 bg-slate-700 text-slate-300 px-2 py-0.5 rounded";
+                r2.innerText = "PARTNER";
+            } else {
+                c2.className = "pixel-box p-3 bg-slate-900 cursor-pointer flex flex-col items-center transition hover:scale-105 border-4 border-yellow-400";
+                c1.className = "pixel-box p-3 bg-slate-900 cursor-pointer flex flex-col items-center transition hover:scale-105 border-2 border-slate-600";
+                r2.className = "text-[8px] mt-2 bg-yellow-500 text-black px-2 py-0.5 rounded font-bold";
+                r2.innerText = "PROPOSER";
+                r1.className = "text-[8px] mt-2 bg-slate-700 text-slate-300 px-2 py-0.5 rounded";
+                r1.innerText = "PARTNER";
+            }
+
+            // Proposer-exclusive gifts: fall back to rocket if the current pick is no longer allowed
+            if (state.selectedGift !== 'random' && !isGiftAvailable(state.selectedGift)) {
+                state.selectedGift = 'rocket';
+            }
+            refreshGiftButtons();
+        }
+
+        function isGiftAvailable(gift) {
+            return !GIFT_ONLY_FOR[gift] || GIFT_ONLY_FOR[gift] === state.proposerIndex;
+        }
+
+        function refreshGiftButtons() {
+            [...GIFT_LIST, 'random'].forEach(g => {
+                const btn = document.getElementById(`gift-${g}`);
+                const visible = g === 'random' || isGiftAvailable(g);
+                btn.className = "pixel-btn text-[10px] px-1 py-2 flex flex-col items-center gap-1 "
+                    + (g === state.selectedGift ? "pixel-btn-yellow" : "bg-slate-800")
+                    + (visible ? "" : " hidden");
+            });
+        }
+
+        function selectGift(gift) {
+            initAudio();
+            playSound('click');
+            state.selectedGift = gift;
+            refreshGiftButtons();
+        }
+
+        /* ==================== REFINED 8-BIT MOONLIGHT PROPOSAL THEATRE ==================== */
+
+        let animFrame = null;
+        let dialogueIndex = 0;
+        let isTyping = false;
+
+        function startProposalAnimation() {
+            initAudio();
+            playSound('fanfare');
+
+            if (state.selectedGift === 'random') {
+                const gifts = GIFT_LIST.filter(isGiftAvailable);
+                state.selectedGift = gifts[Math.floor(Math.random() * gifts.length)];
+            }
+
+            state.currentStep = 5;
+            document.getElementById('screen-setup').classList.add('hidden');
+            document.getElementById('screen-setup').classList.remove('flex');
+            document.getElementById('screen-animation').classList.remove('hidden');
+            document.getElementById('screen-animation').classList.add('flex');
+            document.getElementById('end-banner').classList.add('hidden');
+            document.getElementById('end-banner').classList.remove('flex');
+
+            runProposalSequence();
+        }
+
+        function runProposalSequence() {
+            const proposer = state.proposerIndex === 1 ? state.gb1 : state.gb2;
+            const partner = state.proposerIndex === 1 ? state.gb2 : state.gb1;
+
+            // Build this gift's dialogue from GIFT_SCRIPTS (top of script)
+            const fillNames = s => s.replace(/\{proposer\}/g, proposer.name).replace(/\{partner\}/g, partner.name);
+            // Gifts either have one script (array) or one per proposer ({ 1: [...], 2: [...] })
+            const entry = GIFT_SCRIPTS[state.selectedGift] || GIFT_SCRIPTS.rocket;
+            const lines = Array.isArray(entry) ? entry : (entry[state.proposerIndex] || entry[1]);
+            const script = lines.map(l => ({
+                speaker: l.speaker === 'partner' ? partner.name : proposer.name,
+                text: fillNames(l.text),
+                gift: !!l.gift
+            }));
+            let giftLineIdx = script.findIndex(l => l.gift);
+            if (giftLineIdx < 0) giftLineIdx = Math.max(script.length - 2, 0);
+            const finalLineIdx = script.length - 1;
+
+            let scriptIdx = 0;
+
+            // Random sky each time the ceremony starts
+            const skyKeys = Object.keys(SKY_THEMES);
+            const skyKey = skyKeys[Math.floor(Math.random() * skyKeys.length)];
+            const sky = SKY_THEMES[skyKey];
+            state.lastSky = skyKey; // reused by the memory card
+            setPageSky(skyKey);
+            const giftAnim = { start: null, popped: false };
+
+            // Falling pixel snow (snowy night only)
+            const stageSnow = sky.snow ? Array.from({ length: 90 }, () => ({
+                x: Math.random() * 800,
+                y: Math.random() * 420,
+                size: [2, 3, 4][Math.floor(Math.random() * 3)],
+                speed: 0.5 + Math.random() * 1.1,
+                sway: Math.random() * Math.PI * 2
+            })) : [];
+
+            const nightStars = Array.from({ length: 30 }, () => ({
+                x: Math.random() * 800,
+                y: Math.random() * 200,
+                alpha: Math.random()
+            }));
+
+            function renderStage() {
+                stageCtx.clearRect(0, 0, 800, 420);
+
+                const skyGrad = stageCtx.createLinearGradient(0, 0, 0, 320);
+                sky.stops.forEach(([pos, color]) => skyGrad.addColorStop(pos, color));
+                stageCtx.fillStyle = skyGrad;
+                stageCtx.fillRect(0, 0, 800, 320);
+
+                nightStars.forEach(s => {
+                    s.alpha += (Math.random() - 0.5) * 0.05;
+                    if (s.alpha < 0.2) s.alpha = 0.2;
+                    if (s.alpha > 1) s.alpha = 1;
+                    stageCtx.fillStyle = `rgba(255, 255, 255, ${s.alpha * sky.starAlpha})`;
+                    stageCtx.fillRect(Math.floor(s.x), Math.floor(s.y), 3, 3);
+                });
+
+                const t = Date.now();
+                const sp = getStageSprites();
+                stageCtx.imageSmoothingEnabled = false;
+
+                // Pixel full moon with stepped halo
+                const moonX = 610, moonY = 95;
+                // The 800x420 stage is stretched to fill the screen, so squash the moon by the same ratio to keep it a true circle
+                const stretch = (stageCanvas.clientHeight / stageCanvas.height) / (stageCanvas.clientWidth / stageCanvas.width) || 1;
+                const moonSY = 0.75, moonSX = moonSY * stretch; // 0.75: each 4px moon pixel becomes exactly 3 stage rows
+                stageCtx.drawImage(sp.moon.canvas,
+                    Math.round(moonX - sp.moon.center * moonSX), Math.round(moonY - sp.moon.center * moonSY),
+                    Math.round(sp.moon.canvas.width * moonSX), Math.round(sp.moon.canvas.height * moonSY));
+
+                // Drifting pixel clouds (moonlit edges)
+                sp.cloudPaths.forEach(c => {
+                    const cx = ((c.x + t * c.speed) % 1000) - 150;
+                    stageCtx.globalAlpha = c.alpha;
+                    stageCtx.drawImage(sp.clouds[skyKey].canvas, Math.round(cx), c.y);
+                });
+                stageCtx.globalAlpha = 1;
+
+                // Far background tree silhouettes (depth layer)
+                sp.farTrees.forEach(ft => drawPixelTree(stageCtx, ft.sprite, ft.x, ft.y, t));
+
+                stageCtx.fillStyle = '#cbd5e1';
+                stageCtx.fillRect(0, 300, 800, 120);
+                stageCtx.fillStyle = '#f8fafc';
+                stageCtx.fillRect(0, 310, 800, 110);
+
+                // Foreground decorated Christmas trees
+                drawPixelTree(stageCtx, sp.bigTreeA, 100, 318, t);
+                drawPixelTree(stageCtx, sp.smallTree, 215, 330, t);
+                drawPixelTree(stageCtx, sp.bigTreeB, 700, 322, t);
+
+                // Characters drawn at STAGE_CHAR_W x STAGE_CHAR_H, feet on the snow line (~y 312), same centres as before
+                const gb1Pos = { x: 335 - STAGE_CHAR_W / 2, y: 312 - STAGE_CHAR_H };
+                const gb2Pos = { x: 495 - STAGE_CHAR_W / 2, y: 312 - STAGE_CHAR_H };
+
+                const proposerPos = state.proposerIndex === 1 ? gb1Pos : gb2Pos;
+                const partnerPos = state.proposerIndex === 1 ? gb2Pos : gb1Pos;
+
+                renderCharacterOnStage(stageCtx, partner, partnerPos.x, partnerPos.y);
+
+                const isKneeling = scriptIdx >= giftLineIdx;
+                renderCharacterOnStage(stageCtx, proposer, proposerPos.x, proposerPos.y + (isKneeling ? 12 : 0));
+
+                // Bullet gift: on the partner's last line the bullet turns into corn
+                if (state.selectedGift === 'bullet' && scriptIdx === finalLineIdx && giftAnim.cornAt == null) giftAnim.cornAt = t;
+
+                if (scriptIdx >= giftLineIdx) {
+                    if (giftAnim.start === null) giftAnim.start = t;
+                    drawGiftSequence(stageCtx, sp, t - giftAnim.start, t, giftAnim);
+                }
+
+                if (scriptIdx === finalLineIdx) {
+                    stageCtx.font = '18px sans-serif';
+                    stageCtx.fillText('✨', 240, 140);
+                    stageCtx.fillText('💕', 520, 150);
+                    stageCtx.fillText('🌟', 390, 110);
+                }
+
+                // Snowfall drawn last so it drifts in front of the scene
+                if (stageSnow.length) {
+                    stageCtx.fillStyle = 'rgba(248, 250, 252, 0.9)';
+                    stageSnow.forEach(f => {
+                        f.y += f.speed * (f.size / 3);
+                        f.sway += 0.02;
+                        if (f.y > 420) { f.y = -5; f.x = Math.random() * 800; }
+                        const sx = Math.round(f.x + Math.sin(f.sway) * 6);
+                        stageCtx.fillRect(sx, Math.round(f.y), f.size, f.size);
+                    });
+                }
+
+                animFrame = requestAnimationFrame(renderStage);
+            }
+
+            function playNextLine() {
+                if (scriptIdx < script.length) {
+                    const line = script[scriptIdx];
+                    document.getElementById('dialogue-speaker').innerText = `${line.speaker}:`;
+                    typeWriterEffect('dialogue-text', line.text, () => {
+                        document.getElementById('dialogue-prompt').classList.remove('hidden');
+                    });
+                } else {
+                    cancelAnimationFrame(animFrame);
+                    playSound('fanfare');
+                    document.getElementById('end-banner').classList.remove('hidden');
+                    document.getElementById('end-banner').classList.add('flex');
+                }
+            }
+
+            document.getElementById('screen-animation').onclick = () => {
+                if (isTyping) return;
+                playSound('click');
+                document.getElementById('dialogue-prompt').classList.add('hidden');
+                scriptIdx++;
+                playNextLine();
+            };
+
+            renderStage();
+            playNextLine();
+        }
+
+        // Canvas grows by 1/GB_FIGURE_SCALE so the body itself stays the same size on stage (headroom for hair)
+        const STAGE_CHAR_W = Math.round(88 / GB_FIGURE_SCALE), STAGE_CHAR_H = Math.round(100 / GB_FIGURE_SCALE);
+
+        function renderCharacterOnStage(ctx, gb, x, y) {
+            const tempCanvas = document.createElement('canvas');
+            tempCanvas.width = 280; tempCanvas.height = 320;
+            const tCtx = tempCanvas.getContext('2d');
+            drawGingerbreadBase(tCtx, 280, 320, gb.color, gb.pose, gb.faceErase);
+            if (gb.iceCanvas) {
+                tCtx.drawImage(gb.iceCanvas, 0, 0);
+            }
+            ctx.drawImage(tempCanvas, x, y, STAGE_CHAR_W, STAGE_CHAR_H);
+        }
+
+        /* ==================== 8-BIT STAGE SPRITES (TREES / MOON / CLOUDS) ==================== */
+
+        // Deterministic random so trees look the same every frame/replay
+        function seededRandom(seed) {
+            let s = seed >>> 0;
+            return () => {
+                s = (s + 0x6D2B79F5) >>> 0;
+                let t = s;
+                t = Math.imul(t ^ (t >>> 15), t | 1);
+                t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+                return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+            };
+        }
+
+        const TREE_PALETTES = {
+            near: { dark: '#0f3d22', mid: '#166534', light: '#15803d', hi: '#22c55e', snow: '#f8fafc', snowShade: '#cbd5e1', trunk: '#6b3515', trunkDark: '#3b1d0b' },
+            far:  { dark: '#0b1d2b', mid: '#10283a', light: '#153245', hi: '#1b3d54', snow: '#5b6b82', snowShade: '#435066', trunk: '#1e1b2e', trunkDark: '#14121f' }
+        };
+
+        // Tree tiers in pixel units (each unit = P screen pixels)
+        const TREE_TIERS = [
+            { top: 8,  rows: 9,  w0: 1, w1: 6 },
+            { top: 14, rows: 11, w0: 3, w1: 10 },
+            { top: 22, rows: 12, w0: 5, w1: 14 },
+            { top: 30, rows: 13, w0: 7, w1: 18 }
+        ];
+
+        const STAR_PATTERN = [
+            '...Y...',
+            '..YWY..',
+            'YYWWWYY',
+            '.YWWWY.',
+            '..YWY..',
+            '.YY.YY.',
+            '.Y...Y.'
+        ];
+
+        const ORNAMENT_COLORS = ['#ef4444', '#3b82f6', '#eab308', '#ec4899', '#a855f7', '#f97316'];
+        const LIGHT_COLORS = ['#ef4444', '#facc15', '#3b82f6', '#22c55e', '#ec4899', '#f8fafc'];
+        const WARM_LIGHTS = ['#fde68a', '#fef3c7', '#fcd34d'];
+
+        function buildTreeSprite(P, paletteKey, opts, seed) {
+            const W = 41, H = 50, C = 20;
+            const cvs = document.createElement('canvas');
+            cvs.width = W * P; cvs.height = H * P;
+            const g = cvs.getContext('2d');
+            const rand = seededRandom(seed);
+            const pal = TREE_PALETTES[paletteKey];
+            const px = (ux, uy, color) => { g.fillStyle = color; g.fillRect(ux * P, uy * P, P, P); };
+            const hwAt = (tier, r) => Math.round(tier.w0 + (tier.w1 - tier.w0) * (r / (tier.rows - 1)));
+            const lights = [];
+
+            // Trunk
+            for (let y = 43; y < H; y++) {
+                for (let dx = -2; dx <= 2; dx++) px(C + dx, y, dx >= 0 ? pal.trunk : pal.trunkDark);
+            }
+
+            // Tiers: bottom first so upper tiers' snowy fringe overlaps lower ones
+            for (let ti = TREE_TIERS.length - 1; ti >= 0; ti--) {
+                const tier = TREE_TIERS[ti];
+                for (let r = 0; r < tier.rows; r++) {
+                    const y = tier.top + r;
+                    const hw = hwAt(tier, r);
+                    const lastRow = r === tier.rows - 1;
+                    for (let dx = -hw; dx <= hw; dx++) {
+                        if (lastRow && Math.abs(dx) % 2 === 1 && Math.abs(dx) > 1) continue; // serrated fringe
+                        const s = dx / Math.max(hw, 1) + (((dx + y) & 1) ? 0.12 : -0.12); // dithered shading, lit from right
+                        let color = s < -0.45 ? pal.dark : s < 0.15 ? pal.mid : s < 0.6 ? pal.light : pal.hi;
+                        if (ti > 0 && r < 2) color = s > 0.3 ? pal.mid : pal.dark; // shadow under the tier above
+                        const edge = Math.abs(dx) === hw;
+                        if (lastRow || (r === tier.rows - 2 && rand() < 0.3) || (edge && r < tier.rows - 2 && rand() < 0.45)) {
+                            color = dx < -hw * 0.3 ? pal.snowShade : pal.snow;
+                        }
+                        px(C + dx, y, color);
+                    }
+                }
+
+                // Gold tinsel garland, sloping across the tier
+                if (opts.garland && ti > 0) {
+                    const gw = tier.w1;
+                    for (let dx = -gw; dx <= gw; dx++) {
+                        const r = Math.round(tier.rows * 0.25 + ((dx + gw) / (2 * gw)) * tier.rows * 0.5);
+                        if (Math.abs(dx) >= hwAt(tier, r)) continue;
+                        px(C + dx, tier.top + r, (dx & 1) ? '#ca8a04' : '#fde047');
+                    }
+                }
+
+                // Shiny 2x2 ornaments
+                if (opts.ornaments) {
+                    const count = ti === 0 ? 1 : ti + 2;
+                    for (let i = 0; i < count; i++) {
+                        const r = 2 + Math.floor(rand() * (tier.rows - 4));
+                        const lim = Math.max(hwAt(tier, r) - 2, 0);
+                        const dx = Math.round((rand() * 2 - 1) * lim);
+                        const ux = C + dx, uy = tier.top + r;
+                        const col = ORNAMENT_COLORS[Math.floor(rand() * ORNAMENT_COLORS.length)];
+                        px(ux, uy, col); px(ux + 1, uy, col); px(ux, uy + 1, col); px(ux + 1, uy + 1, col);
+                        px(ux, uy, 'rgba(255,255,255,0.75)');
+                        px(ux + 1, uy + 1, 'rgba(0,0,0,0.3)');
+                    }
+                }
+
+                // Twinkling lights (animated each frame, stored as positions)
+                if (opts.lights) {
+                    const count = 3 + ti;
+                    const palette = opts.lights === 'warm' ? WARM_LIGHTS : LIGHT_COLORS;
+                    for (let i = 0; i < count; i++) {
+                        const r = 1 + Math.floor(rand() * (tier.rows - 2));
+                        const lim = Math.max(hwAt(tier, r) - 1, 0);
+                        const dx = Math.round((rand() * 2 - 1) * lim);
+                        lights.push({
+                            x: (C + dx) * P + P / 2,
+                            y: (tier.top + r) * P + P / 2,
+                            color: palette[Math.floor(rand() * palette.length)],
+                            phase: rand() * Math.PI * 2,
+                            speed: 0.003 + rand() * 0.004
+                        });
+                    }
+                }
+            }
+
+            // Pixel star on top
+            if (opts.star) {
+                STAR_PATTERN.forEach((row, ry) => {
+                    [...row].forEach((ch, rx) => {
+                        if (ch === 'Y') px(C - 3 + rx, 1 + ry, '#facc15');
+                        if (ch === 'W') px(C - 3 + rx, 1 + ry, '#fef9c3');
+                    });
+                });
+            }
+
+            // Wrapped presents under the tree
+            if (opts.presents) {
+                const box = (x0, x1, y0, y1, color, dark, ribbon, rx, ry) => {
+                    for (let x = x0; x <= x1; x++) {
+                        for (let y = y0; y <= y1; y++) {
+                            px(x, y, (x === rx || y === ry) ? ribbon : (x === x1 || y === y1) ? dark : color);
+                        }
+                    }
+                    px(rx - 1, y0 - 1, ribbon); px(rx + 1, y0 - 1, ribbon); // bow
+                };
+                box(C - 10, C - 5, 44, 49, '#dc2626', '#991b1b', '#facc15', C - 8, 46);
+                box(C + 4, C + 8, 45, 49, '#2563eb', '#1e40af', '#f8fafc', C + 6, 47);
+                box(C + 9, C + 11, 47, 49, '#16a34a', '#166534', '#ef4444', C + 10, 48);
+            }
+
+            return {
+                canvas: cvs, P, h: H * P,
+                anchorX: C * P + P / 2,
+                lights,
+                star: opts.star ? { x: C * P + P / 2, y: 4 * P + P / 2 } : null
+            };
+        }
+
+        function drawPixelTree(ctx, sprite, x, baseY, t) {
+            const P = sprite.P;
+            const ox = Math.round(x - sprite.anchorX);
+            const oy = Math.round(baseY - sprite.h);
+
+            // Pulsing pixel glow behind the star
+            if (sprite.star) {
+                const a = 0.16 + 0.1 * Math.sin(t / 300);
+                const sx = ox + sprite.star.x, sy = oy + sprite.star.y;
+                ctx.fillStyle = `rgba(254, 240, 138, ${a})`;
+                ctx.fillRect(sx - P * 5, sy - P * 1.5, P * 10, P * 3);
+                ctx.fillRect(sx - P * 1.5, sy - P * 5, P * 3, P * 10);
+                ctx.fillRect(sx - P * 3.5, sy - P * 3.5, P * 7, P * 7);
+            }
+
+            ctx.drawImage(sprite.canvas, ox, oy);
+
+            // Blinking lights with square glow
+            sprite.lights.forEach(l => {
+                const on = Math.sin(t * l.speed + l.phase) > -0.2;
+                const lx = ox + l.x, ly = oy + l.y;
+                ctx.fillStyle = l.color;
+                if (on) {
+                    ctx.globalAlpha = 0.3;
+                    ctx.fillRect(lx - P * 1.5, ly - P * 1.5, P * 3, P * 3);
+                    ctx.globalAlpha = 1;
+                } else {
+                    ctx.globalAlpha = 0.35;
+                }
+                ctx.fillRect(lx - P / 2, ly - P / 2, P, P);
+                ctx.globalAlpha = 1;
+            });
+        }
+
+        function buildMoonSprite(P) {
+            const R = 12, HALO = 8, C = R + HALO, S = C * 2 + 1;
+            const cvs = document.createElement('canvas');
+            cvs.width = S * P; cvs.height = S * P;
+            const g = cvs.getContext('2d');
+            const craters = [
+                { x: -4, y: -3, r: 2.6 }, { x: 4, y: 3, r: 3.2 }, { x: -2, y: 6, r: 1.6 },
+                { x: 5, y: -5, r: 1.4 }, { x: -7, y: 3, r: 1.3 }
+            ];
+
+            for (let uy = 0; uy < S; uy++) {
+                for (let ux = 0; ux < S; ux++) {
+                    const dx = ux - C, dy = uy - C;
+                    const d = Math.hypot(dx, dy);
+                    let color = null;
+
+                    if (d <= R + 0.5) {
+                        // Moon body: lit from upper-left with dithered bands
+                        const lit = Math.hypot(dx / R + 0.3, dy / R + 0.35) + (((ux + uy) & 1) ? 0.06 : -0.06);
+                        color = lit < 0.45 ? '#fffbe6' : lit < 0.95 ? '#fdf0a6' : lit < 1.25 ? '#f5d77a' : '#d9b45a';
+
+                        craters.forEach(c => {
+                            const cd = Math.hypot(dx - c.x, dy - c.y);
+                            if (cd <= c.r) color = lit < 0.95 ? '#e9cf78' : '#c9a24e';
+                            else if (cd <= c.r + 1 && (dx - c.x) + (dy - c.y) > 0 && lit < 1.1) color = '#fffbe6'; // lit crater rim
+                        });
+                    } else if (d <= R + 2.5) {
+                        color = 'rgba(254, 240, 138, 0.22)';
+                    } else if (d <= R + 4.5) {
+                        color = 'rgba(254, 240, 138, 0.12)';
+                    } else if (d <= R + 7.5) {
+                        color = 'rgba(254, 240, 138, 0.05)';
+                    }
+
+                    if (color) {
+                        g.fillStyle = color;
+                        g.fillRect(ux * P, uy * P, P, P);
+                    }
+                }
+            }
+            return { canvas: cvs, center: C * P + P / 2 };
+        }
+
+        /* ---------- Sky themes (randomly picked per ceremony) ---------- */
+        const SKY_THEMES = {
+            night: {
+                stops: [[0, '#050a18'], [0.7, '#0f172a'], [1, '#1e1b4b']],
+                starAlpha: 1,
+                cloud: { top: '#5b5694', body: '#2e2a5c', bottom: '#1f1b45' }
+            },
+            dusk: {
+                stops: [[0, '#1e1b4b'], [0.35, '#7c2d12'], [0.72, '#ea580c'], [1, '#fdba74']],
+                starAlpha: 0.25,
+                cloud: { top: '#fed7aa', body: '#c2410c', bottom: '#7c2d12' }
+            },
+            twilight: {
+                stops: [[0, '#1e1b4b'], [0.4, '#581c87'], [0.75, '#a21caf'], [1, '#f9a8d4']],
+                starAlpha: 0.55,
+                cloud: { top: '#f5d0fe', body: '#86198f', bottom: '#4a044e' }
+            },
+            snowyNight: {
+                stops: [[0, '#0b1220'], [0.5, '#1e293b'], [1, '#475569']],
+                starAlpha: 0.2,
+                cloud: { top: '#94a3b8', body: '#475569', bottom: '#334155' },
+                snow: true
+            }
+        };
+
+        /* ---------- Generic pixel sprite from string pattern ---------- */
+        function buildPatternSprite(pattern, colors, P) {
+            const cvs = document.createElement('canvas');
+            cvs.width = pattern[0].length * P; cvs.height = pattern.length * P;
+            const g = cvs.getContext('2d');
+            pattern.forEach((row, y) => {
+                [...row].forEach((ch, x) => {
+                    if (!colors[ch]) return;
+                    g.fillStyle = colors[ch];
+                    g.fillRect(x * P, y * P, P, P);
+                });
+            });
+            return { canvas: cvs, w: cvs.width, h: cvs.height };
+        }
+
+        /* ---------- Gift box + gift items ---------- */
+        const GIFT_COLORS = {
+            k: '#7f1d1d', r: '#dc2626', l: '#ef4444', d: '#b91c1c', p: '#fca5a5', t: '#f87171',
+            Y: '#fde047', y: '#eab308', G: '#a16207'
+        };
+        const GIFT_BODY = [
+            'kkkkkkYykkkkkk',
+            'lrrrrrYyrrrrdd',
+            'lrprrrYyrrrpdd',
+            'lrrrrrYyrrrrdd',
+            'lrrrprYyrrrrdd',
+            'lrrrrrYyrprrdd',
+            'lprrrrYyrrrrdd',
+            'lrrrrrYyrrrpdd',
+            'lrrrrrYyrrrrdd',
+            'kkkkkkGGkkkkkk'
+        ];
+        const GIFT_LID = [
+            '...GGG....GGG...',
+            '..GYYYG..GYYYG..',
+            '..GYyyYGGYyyYG..',
+            '...GGGYYYYGGG...',
+            'tttttttYyttttttt',
+            'lrrrrrrYyrrrrrdd',
+            'lrrrrrrYyrrrrrdd',
+            'kkkkkkkGGkkkkkkk'
+        ];
+        const RING_PATTERN = [
+            '....cccc....',
+            '...cwccccb..',
+            '..cwwccccbb.',
+            '..ccccccbbb.',
+            '...cccbbbb..',
+            '....cbbbb...',
+            '.....bb.....',
+            '....gGGg....',
+            '...g....G...',
+            '..g......G..',
+            '..g......G..',
+            '..g......G..',
+            '...g....G...',
+            '....gGGG....'
+        ];
+        const RING_COLORS = { c: '#67e8f9', w: '#ffffff', b: '#0891b2', g: '#facc15', G: '#a16207' };
+        const ROCKET_BODY = [
+            '....rr....',
+            '...rrrr...',
+            '...wwww...',
+            '..wwbbwW..',
+            '..wbccbW..',
+            '..wbccbW..',
+            '..wwbbwW..',
+            '..wwwwwW..',
+            '..wwwwwW..',
+            '.rwwwwwWr.',
+            'rrwwwwwWrr',
+            'rr.wwww.rr',
+            'r..ssss..r'
+        ];
+        const ROCKET_FLAME_A = ['...yyyy...', '....yo....', '....o.....'];
+        const ROCKET_FLAME_B = ['...oyyo...', '...yyyy...', '.....o....'];
+        const ROCKET_COLORS = { r: '#ef4444', w: '#e2e8f0', W: '#94a3b8', b: '#1d4ed8', c: '#7dd3fc', s: '#475569', y: '#fde047', o: '#f97316' };
+        const STONE_PATTERN = [
+            '....ssss......',
+            '..sSSsssss....',
+            '.sSSsssssssss.',
+            '.sSssssssssdd.',
+            'ssssssxsssssdd',
+            'sssssxxssssddd',
+            'ssssxssxsssddd',
+            'sssssssssssddd',
+            '.sssssssssddd.',
+            '..dddddddddd..'
+        ];
+        const STONE_COLORS = { s: '#94a3b8', S: '#e2e8f0', d: '#64748b', x: '#334155' };
+        const BULLET_PATTERN = [
+            '...cc...',
+            '..cCcc..',
+            '..cCcc..',
+            '.cCcccd.',
+            '.cCcccd.',
+            '.cccccd.',
+            '.kkkkkk.',
+            '.bBbbbe.',
+            '.bBbbbe.',
+            '.bBbbbe.',
+            '.bBbbbe.',
+            '.bBbbbe.',
+            '.bBbbbe.',
+            '.kkkkkk.',
+            'bbbbbbbb',
+            '.eeeeee.'
+        ];
+        const BULLET_COLORS = { c: '#d97706', C: '#fdba74', d: '#92400e', b: '#eab308', B: '#fef08a', e: '#a16207', k: '#854d0e' };
+        // Corn: the bullet turns into this on the partner's last line (bullet gift only)
+        const CORN_PATTERN = [
+            '....kkkk....',
+            '...kYyYyk...',
+            '...kyYyok...',
+            '..kYyYyYok..',
+            '..kyYyYyok..',
+            '..kYyYyYok..',
+            '..kyYyYyok..',
+            'g.kYyYyYok.g',
+            'gglkyYyYokGg',
+            '.glkYyYyokG.',
+            '.gllkYyYokG.',
+            '..gllkyokGG.',
+            '..ggllllGGG.',
+            '...gglllGG..',
+            '....gllGG...',
+            '.....gGG....',
+            '......G.....'
+        ];
+        const CORN_COLORS = { k: '#854d0e', Y: '#fde047', y: '#eab308', o: '#ca8a04', g: '#22c55e', G: '#15803d', l: '#86efac' };
+        const HEART_PATTERN = [
+            '.hh.hh.',
+            'hHhhhhh',
+            'hHhhhhh',
+            '.hhhhh.',
+            '..hhh..',
+            '...h...'
+        ];
+
+        function buildCrescentSprite(P) {
+            const N = 13;
+            const cvs = document.createElement('canvas');
+            cvs.width = N * P; cvs.height = N * P;
+            const g = cvs.getContext('2d');
+            for (let y = 0; y < N; y++) {
+                for (let x = 0; x < N; x++) {
+                    const inOuter = Math.hypot(x - 6, y - 6) <= 6.2;
+                    const inCut = Math.hypot(x - 8.6, y - 4.4) <= 5.2;
+                    if (!inOuter || inCut) continue;
+                    const nearCut = Math.hypot(x - 8.6, y - 4.4) <= 6.2;
+                    g.fillStyle = nearCut ? '#fef9c3' : (x + y > 13 ? '#eab308' : '#fde047');
+                    g.fillRect(x * P, y * P, P, P);
+                }
+            }
+            return { canvas: cvs, w: cvs.width, h: cvs.height };
+        }
+
+        function drawPixelSparkle(ctx, x, y, s, color) {
+            ctx.fillStyle = color;
+            ctx.fillRect(x - s / 2, y - s / 2, s, s);
+            ctx.fillRect(x - s * 1.5, y - s / 2, s, s);
+            ctx.fillRect(x + s / 2, y - s / 2, s, s);
+            ctx.fillRect(x - s / 2, y - s * 1.5, s, s);
+            ctx.fillRect(x - s / 2, y + s / 2, s, s);
+        }
+
+        // e = ms since the gift appeared, t = absolute time
+        function drawGiftSequence(ctx, sp, e, t, anim) {
+            const cx = 415, groundY = 298;
+            const clamp01 = v => Math.max(0, Math.min(1, v));
+
+            // 1) Drop in + bounce, 2) shake, 3) lid pops, 4) gift rises
+            let dy = 0, dx = 0;
+            if (e < 350) dy = -60 * Math.pow(1 - e / 350, 2);
+            else if (e < 500) dy = -6 * Math.sin(((e - 350) / 150) * Math.PI);
+            if (e > 600 && e < 1000) dx = (Math.floor(e / 50) % 2) ? 2 : -2;
+
+            const body = sp.giftBody, lid = sp.giftLid;
+            const bodyLeft = Math.round(cx - body.w / 2 + dx);
+            const bodyTop = Math.round(groundY - body.h + dy);
+            const openP = clamp01((e - 1000) / 300);
+            const riseP = clamp01((e - 1100) / 700);
+            const ease = 1 - Math.pow(1 - riseP, 3);
+
+            if (e >= 1000 && !anim.popped) {
+                anim.popped = true;
+                playSound('pop');
+            }
+
+            // Light beam out of the open box (stepped, pixel-style)
+            if (openP > 0) {
+                const a = clamp01((e - 1000) / 400) * 0.28;
+                for (let i = 0; i < 6; i++) {
+                    const w = 30 + i * 10;
+                    ctx.fillStyle = `rgba(254, 240, 138, ${a * (1 - i / 6)})`;
+                    ctx.fillRect(Math.round(cx - w / 2), bodyTop - (i + 1) * 12, w, 12);
+                }
+            }
+
+            // Gift item rising from the box (drawn before the box so it emerges from inside)
+            let itemTop = bodyTop;
+            if (riseP > 0) {
+                let item = sp.items[state.selectedGift] || sp.items.diamond;
+                if (state.selectedGift === 'rocket') item = (Math.floor(t / 120) % 2) ? sp.items.rocketB : sp.items.rocket;
+                // Bullet → corn: flicker between the two for a moment, then stay corn
+                const cornT = anim.cornAt != null ? t - anim.cornAt : -1;
+                if (cornT >= 0) {
+                    item = (cornT > 480 || Math.floor(cornT / 80) % 2) ? sp.items.corn : sp.items.bullet;
+                    if (!anim.cornPopped) { anim.cornPopped = true; playSound('pop'); }
+                }
+                const bob = riseP >= 1 ? Math.sin(t / 250) * 4 : 0;
+                itemTop = Math.round(bodyTop + 6 - ease * (item.h + 26) + bob);
+                ctx.save();
+                ctx.beginPath();
+                ctx.rect(0, 0, 800, bodyTop + 3); // only visible above the box opening
+                ctx.clip();
+                ctx.drawImage(item.canvas, Math.round(cx - item.w / 2), itemTop);
+                ctx.restore();
+
+                // Magic burst while the bullet turns into corn
+                if (cornT >= 0 && cornT < 700) {
+                    const r = 14 + cornT / 700 * 46;
+                    const midY = itemTop + item.h / 2;
+                    for (let i = 0; i < 8; i++) {
+                        const ang = i * Math.PI / 4 + cornT / 400;
+                        drawPixelSparkle(ctx, Math.round(cx + Math.cos(ang) * r), Math.round(midY + Math.sin(ang) * r), 3, i % 2 ? '#fde047' : '#ffffff');
+                    }
+                }
+
+                // Twinkling sparkles around the item
+                if (riseP >= 1) {
+                    const spots = [[-34, 8], [30, 0], [-24, item.h - 4], [26, item.h + 4]];
+                    spots.forEach(([ox, oy], i) => {
+                        if (Math.sin(t / 160 + i * 1.7) > 0.1) {
+                            drawPixelSparkle(ctx, cx + ox, itemTop + oy, 3, i % 2 ? '#fef9c3' : '#ffffff');
+                        }
+                    });
+                }
+            }
+
+            ctx.drawImage(body.canvas, bodyLeft, bodyTop);
+
+            // Lid: sits on top, then flips off to the right
+            ctx.save();
+            const lidX = cx + dx + openP * 28;
+            const lidY = bodyTop - lid.h / 2 + 3 - openP * 24;
+            ctx.translate(Math.round(lidX), Math.round(lidY));
+            ctx.rotate(openP * 0.5);
+            ctx.drawImage(lid.canvas, Math.round(-lid.w / 2), Math.round(-lid.h / 2));
+            ctx.restore();
+
+            // Pixel heart floats above once the gift is revealed
+            if (riseP >= 1) {
+                const heart = sp.heart;
+                const hy = itemTop - heart.h - 12 + Math.sin(t / 300) * 3;
+                ctx.drawImage(heart.canvas, Math.round(cx - heart.w / 2), Math.round(hy));
+            }
+        }
+
+        function buildCloudSprite(P, colors = SKY_THEMES.night.cloud) {
+            const shape = [
+                '....XXXX........',
+                '..XXXXXXXX..XX..',
+                '.XXXXXXXXXXXXXXX',
+                'XXXXXXXXXXXXXXXX',
+                '.XXXXXXXXXXXXXX.'
+            ];
+            const cvs = document.createElement('canvas');
+            cvs.width = shape[0].length * P; cvs.height = shape.length * P;
+            const g = cvs.getContext('2d');
+            const filled = (x, y) => shape[y] && shape[y][x] === 'X';
+            shape.forEach((row, y) => {
+                [...row].forEach((ch, x) => {
+                    if (ch !== 'X') return;
+                    g.fillStyle = !filled(x, y - 1) ? colors.top : !filled(x, y + 1) ? colors.bottom : colors.body;
+                    g.fillRect(x * P, y * P, P, P);
+                });
+            });
+            return { canvas: cvs };
+        }
+
+        let stageSprites = null;
+        function getStageSprites() {
+            if (stageSprites) return stageSprites;
+            stageSprites = {
+                moon: buildMoonSprite(4),
+                clouds: Object.fromEntries(Object.entries(SKY_THEMES).map(([k, v]) => [k, buildCloudSprite(5, v.cloud)])),
+                giftBody: buildPatternSprite(GIFT_BODY, GIFT_COLORS, 3),
+                giftLid: buildPatternSprite(GIFT_LID, GIFT_COLORS, 3),
+                heart: buildPatternSprite(HEART_PATTERN, { h: '#f43f5e', H: '#fda4af' }, 4),
+                items: {
+                    diamond: buildPatternSprite(RING_PATTERN, RING_COLORS, 3),
+                    rocket: buildPatternSprite([...ROCKET_BODY, ...ROCKET_FLAME_A], ROCKET_COLORS, 3),
+                    rocketB: buildPatternSprite([...ROCKET_BODY, ...ROCKET_FLAME_B], ROCKET_COLORS, 3),
+                    moon: buildCrescentSprite(3),
+                    medusa: buildPatternSprite(STONE_PATTERN, STONE_COLORS, 4),
+                    bullet: buildPatternSprite(BULLET_PATTERN, BULLET_COLORS, 3),
+                    corn: buildPatternSprite(CORN_PATTERN, CORN_COLORS, 3)
+                },
+                cloudPaths: [
+                    { x: 450, y: 112, speed: 0.008, alpha: 0.85 },
+                    { x: 50, y: 55, speed: 0.005, alpha: 0.6 }
+                ],
+                bigTreeA: buildTreeSprite(4, 'near', { star: true, garland: true, ornaments: true, lights: 'color', presents: true }, 11),
+                smallTree: buildTreeSprite(3, 'near', { star: true, lights: 'warm' }, 22),
+                bigTreeB: buildTreeSprite(4, 'near', { star: true, garland: true, ornaments: true, lights: 'color', presents: true }, 33),
+                farTrees: [
+                    { x: 40, y: 306, P: 3, seed: 101 }, { x: 165, y: 306, P: 2, seed: 102 },
+                    { x: 345, y: 306, P: 2, seed: 103 }, { x: 515, y: 306, P: 2, seed: 104 },
+                    { x: 590, y: 306, P: 3, seed: 105 }, { x: 775, y: 306, P: 2, seed: 106 }
+                ].map(f => ({ x: f.x, y: f.y, sprite: buildTreeSprite(f.P, 'far', {}, f.seed) }))
+            };
+            return stageSprites;
+        }
+
+        function typeWriterEffect(elementId, text, onComplete) {
+            isTyping = true;
+            let i = 0;
+            const chars = Array.from(text); // keeps emoji intact while typing
+            const elem = document.getElementById(elementId);
+            elem.innerHTML = '';
+
+            function type() {
+                if (i < chars.length) {
+                    elem.innerHTML += chars[i];
+                    i++;
+                    if (i % 3 === 0) playSound('pop');
+                    setTimeout(type, 35);
+                } else {
+                    elem.innerHTML += '<span class="cursor"></span>';
+                    isTyping = false;
+                    if (onComplete) onComplete();
+                }
+            }
+            type();
+        }
+
+        function replayProposal() {
+            closeMemoryCard();
+            startProposalAnimation();
+        }
+
+        function resetGame() {
+            setPageSky('night');
+            state.currentStep = 1;
+            state.gb1 = { name: "石神千空", color: GB_DEFAULT_COLORS[1], pose: "cheer", iceCanvas: null };
+            state.gb2 = { name: "Dr.X", color: GB_DEFAULT_COLORS[2], pose: "cheer", iceCanvas: null };
+            closeMemoryCard();
+            document.getElementById('screen-animation').classList.add('hidden');
+            document.getElementById('screen-animation').classList.remove('flex');
+            document.getElementById('screen-welcome').classList.remove('hidden');
+            document.getElementById('screen-welcome').classList.add('flex');
+            startWelcomeScene();
+        }
+
+        /* ==================== FIT TO SCREEN (phones / small windows) ==================== */
+        // The game is always 800x600 (+8px frame); shrink the whole cabinet so it fits the window.
+        function fitArcadeScreen() {
+            const s = Math.min(1, (window.innerWidth - 8) / 816, (window.innerHeight - 8) / 616);
+            document.documentElement.style.setProperty('--arcade-scale', s.toFixed(4));
+            updateRotateHint();
+        }
+        let rotateHintDismissed = false;
+        function updateRotateHint() {
+            const portraitPhone = IS_TOUCH && window.innerHeight > window.innerWidth;
+            document.getElementById('rotate-hint').classList.toggle('show', portraitPhone && !rotateHintDismissed);
+        }
+        function dismissRotateHint() {
+            rotateHintDismissed = true;
+            updateRotateHint();
+        }
+        window.addEventListener('resize', fitArcadeScreen);
+        window.addEventListener('orientationchange', () => setTimeout(fitArcadeScreen, 200));
+        fitArcadeScreen();
+
+        /* ==================== MEMORY CARD ==================== */
+        const CARD_W = 540, CARD_H = 760, CARD_SCALE = 2; // saved at 1080x1520
+        const GIFT_CARD_LABEL = { rocket: 'ROCKET', diamond: 'DIAMOND', moon: 'MOON', medusa: 'MEDUSA', bullet: 'BULLET' };
+        let memoryCardCanvas = null;
+
+        // Finished gingerbread (cookie + face + icing) as a 280x320 canvas
+        function renderFinishedGingerbread(gb) {
+            const c = document.createElement('canvas');
+            c.width = 280; c.height = 320;
+            const g = c.getContext('2d');
+            drawGingerbreadBase(g, 280, 320, gb.color, gb.pose, gb.faceErase);
+            if (gb.iceCanvas) g.drawImage(gb.iceCanvas, 0, 0);
+            return c;
+        }
+
+        async function buildMemoryCard() {
+            try {
+                await Promise.all([
+                    document.fonts.load('16px "Press Start 2P"'),
+                    document.fonts.load('22px Cubic11', state.gb1.name + state.gb2.name + 'がにプロポーズ成功')
+                ]);
+            } catch (e) { /* draw with fallback fonts */ }
+
+            const cvs = document.createElement('canvas');
+            cvs.width = CARD_W * CARD_SCALE; cvs.height = CARD_H * CARD_SCALE;
+            const c = cvs.getContext('2d');
+            c.scale(CARD_SCALE, CARD_SCALE);
+            const sp = getStageSprites();
+            const sky = SKY_THEMES[state.lastSky] || SKY_THEMES.night;
+            const GROUND = 560;
+            const pixelText = (text, x, y, size, color, align = 'center', font = '"Press Start 2P"') => {
+                c.font = `${size}px ${font}`;
+                c.textAlign = align;
+                c.textBaseline = 'alphabetic';
+                c.fillStyle = '#000';
+                c.fillText(text, x + Math.max(2, size / 8), y + Math.max(2, size / 8));
+                c.fillStyle = color;
+                c.fillText(text, x, y);
+            };
+
+            // 1. Sky of this proposal + stars + moon
+            const grad = c.createLinearGradient(0, 0, 0, GROUND);
+            sky.stops.forEach(([o, col]) => grad.addColorStop(o, col));
+            c.fillStyle = grad;
+            c.fillRect(0, 0, CARD_W, GROUND);
+            const rand = seededRandom(2024);
+            for (let i = 0; i < 70; i++) {
+                c.fillStyle = `rgba(255,255,255,${(0.35 + rand() * 0.65) * Math.max(0.35, sky.starAlpha)})`;
+                const sz = rand() < 0.15 ? 3 : 2;
+                c.fillRect(Math.floor(rand() * CARD_W), Math.floor(rand() * (GROUND - 120)), sz, sz);
+            }
+            c.imageSmoothingEnabled = false;
+            const moonSize = sp.moon.canvas.width * 0.9;
+            c.drawImage(sp.moon.canvas, CARD_W - moonSize - 4, 120, moonSize, moonSize);
+            c.drawImage(sp.clouds[state.lastSky] ? sp.clouds[state.lastSky].canvas : sp.clouds.night.canvas, 20, 215);
+
+            // 2. Snowy ground with pixel stripes
+            c.fillStyle = '#e2e8f0';
+            c.fillRect(0, GROUND, CARD_W, CARD_H - GROUND);
+            c.fillStyle = '#cbd5e1';
+            for (let y = GROUND + 6; y < CARD_H; y += 10) c.fillRect(0, y, CARD_W, 2);
+            c.fillStyle = '#f8fafc';
+            c.fillRect(0, GROUND, CARD_W, 4);
+            if (sky.snow) {
+                c.fillStyle = 'rgba(248,250,252,0.9)';
+                for (let i = 0; i < 60; i++) { const sz = [2, 3, 4][Math.floor(rand() * 3)]; c.fillRect(Math.floor(rand() * CARD_W), Math.floor(rand() * GROUND), sz, sz); }
+            }
+
+            // 3. Title
+            c.font = '34px "Press Start 2P"';
+            const wMarry = c.measureText('Marry ').width, wX = c.measureText('X').width, wMas = c.measureText('mas').width;
+            let tx = (CARD_W - (wMarry + wX + wMas)) / 2;
+            pixelText('Marry ', tx, 92, 34, '#fde047', 'left'); tx += wMarry;
+            pixelText('X', tx, 92, 34, '#ef4444', 'left'); tx += wX;
+            pixelText('mas', tx, 92, 34, '#fde047', 'left');
+            pixelText('Stone Special Night', CARD_W / 2, 134, 17, '#fde047');
+
+            // 4. The couple + heart + gift
+            c.imageSmoothingEnabled = true;
+            const GB_W = 230, GB_H = Math.round(GB_W * 320 / 280);
+            c.drawImage(renderFinishedGingerbread(state.gb1), 140 - GB_W / 2, GROUND + 22 - GB_H, GB_W, GB_H);
+            c.drawImage(renderFinishedGingerbread(state.gb2), 400 - GB_W / 2, GROUND + 22 - GB_H, GB_W, GB_H);
+            c.imageSmoothingEnabled = false;
+            c.drawImage(sp.heart.canvas, CARD_W / 2 - sp.heart.w, 286, sp.heart.w * 2, sp.heart.h * 2);
+            const giftKey = GIFT_CARD_LABEL[state.selectedGift] ? state.selectedGift : 'rocket';
+            const item = giftKey === 'bullet' ? sp.items.corn : sp.items[giftKey]; // the bullet ended up as corn
+            const ih = 84, iw = item.w * ih / item.h;
+            c.drawImage(item.canvas, CARD_W / 2 - iw / 2, 286 + sp.heart.h * 2 + 18, iw, ih);
+
+            // 5. Name tags
+            const nameTag = (name, cx, color) => {
+                c.font = '22px Cubic11';
+                const w = Math.max(90, c.measureText(name).width + 28);
+                c.fillStyle = '#000'; c.fillRect(cx - w / 2 + 4, GROUND + 38, w, 38);
+                c.fillStyle = '#0f172a'; c.fillRect(cx - w / 2, GROUND + 34, w, 38);
+                c.strokeStyle = '#fff'; c.lineWidth = 3; c.strokeRect(cx - w / 2 + 1.5, GROUND + 35.5, w - 3, 35);
+                c.fillStyle = color; c.textAlign = 'center'; c.textBaseline = 'middle';
+                c.fillText(name, cx, GROUND + 54);
+            };
+            nameTag(state.gb1.name, 140, '#4ade80');
+            nameTag(state.gb2.name, 400, '#ffffff');
+
+            // 6. Bottom panel: who proposed, with what, and when
+            const proposer = state.proposerIndex === 2 ? state.gb2 : state.gb1;
+            const partner = state.proposerIndex === 2 ? state.gb1 : state.gb2;
+            c.fillStyle = '#000'; c.fillRect(30, 660, CARD_W - 52, 84);
+            c.fillStyle = '#0f172a'; c.fillRect(26, 656, CARD_W - 52, 84);
+            c.strokeStyle = '#fff'; c.lineWidth = 4; c.strokeRect(28, 658, CARD_W - 56, 80);
+            pixelText(`${proposer.name} が ${partner.name} にプロポーズ成功！`, CARD_W / 2, 690, 22, '#fde047', 'center', 'Cubic11');
+            const d = new Date();
+            const date = `${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
+            pixelText(`JUST MARRIED  ${date}`, CARD_W / 2, 722, 12, '#f472b6');
+
+            // 7. Pixel frame
+            c.strokeStyle = '#334155'; c.lineWidth = 8; c.strokeRect(4, 4, CARD_W - 8, CARD_H - 8);
+            c.fillStyle = '#fde047';
+            [[8, 8], [CARD_W - 16, 8], [8, CARD_H - 16], [CARD_W - 16, CARD_H - 16]].forEach(([x, y]) => c.fillRect(x, y, 8, 8));
+            return cvs;
+        }
+
+        async function openMemoryCard() {
+            initAudio();
+            playSound('click');
+            memoryCardCanvas = await buildMemoryCard();
+            document.getElementById('card-preview').src = memoryCardCanvas.toDataURL('image/png');
+            const modal = document.getElementById('card-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeMemoryCard() {
+            const modal = document.getElementById('card-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        async function saveMemoryCard() {
+            if (!memoryCardCanvas) return;
+            playSound('shutter');
+            const filename = `senxen-memory-card-${fileStamp()}.png`;
+            const blob = await new Promise(res => memoryCardCanvas.toBlob(res, 'image/png'));
+            // Phones: open the share sheet (save to Photos / send to LINE)
+            const file = new File([blob], filename, { type: 'image/png' });
+            if (IS_TOUCH && navigator.canShare && navigator.canShare({ files: [file] })) {
+                try { await navigator.share({ files: [file] }); return; } catch (e) { if (e.name === 'AbortError') return; }
+            }
+            saveImageBlob(blob, filename);
+            showSavedToast();
+        }
+
+        // Initialize Background Canvas & Previews on Load
+        window.onload = () => {
+            drawPageBackground();
+            renderSnow();
+            startWelcomeScene();
+            drawRocketCookie('rocket-cookie-preview');
+            drawCrossCookie('cross-cookie-preview');
+            drawWelcomeHeart('pixel-heart');
+            drawPoseThumbnails();
+            drawGiftIcon('gift-icon-medusa', 'medusa');
+            drawGiftIcon('gift-icon-bullet', 'bullet');
+        };
+
+        // Welcome screen heart: same dark outline as the pixel cookies
+        function drawWelcomeHeart(canvasId) {
+            const heart = buildPatternSprite([
+                '.kkk...kkk.',
+                'khhhk.khhhk',
+                'khWhhkhhhhk',
+                'khWhhhhhhhk',
+                'khhhhhhhhdk',
+                '.khhhhhhdk.',
+                '..khhhhdk..',
+                '...khhdk...',
+                '....kdk....',
+                '.....k.....'
+            ], { k: '#2A1508', h: '#F43F5E', W: '#FDA4AF', d: '#BE123C' }, 4);
+            const ctx = document.getElementById(canvasId).getContext('2d');
+            ctx.clearRect(0, 0, heart.w, heart.h);
+            ctx.drawImage(heart.canvas, 0, 0);
+        }
+
+        // Draw a pixel gift sprite into a small button icon canvas
+        function drawGiftIcon(canvasId, giftKey) {
+            const cvs = document.getElementById(canvasId);
+            const ctx = cvs.getContext('2d');
+            const item = getStageSprites().items[giftKey];
+            const s = Math.min(cvs.width / item.w, cvs.height / item.h);
+            const w = item.w * s, h = item.h * s;
+            ctx.imageSmoothingEnabled = false;
+            ctx.clearRect(0, 0, cvs.width, cvs.height);
+            ctx.drawImage(item.canvas, (cvs.width - w) / 2, (cvs.height - h) / 2, w, h);
+        }
+    </script>
+</body>
+</html>
