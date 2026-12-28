@@ -52,6 +52,8 @@
             user-select: none;
             -webkit-user-select: none;
         }
+        /* Safari / iPhone: user-select none on an input blocks typing, so allow it there */
+        input { user-select: text; -webkit-user-select: text; }
 
         body {
             background-color: #0f172a;
@@ -718,19 +720,19 @@
                     { speaker: 'proposer', text: `{partner}，噢、今天是滿月，搭配聖誕夜真是太優雅了。` },
                     { speaker: 'proposer', text: `像這樣站在一起，與{partner}看著同一個月亮好像也變得理所當然了。` },
                     { speaker: 'proposer', text: `🌙 今夜は月が綺麗ですね。`, gift: true },
-                    { speaker: 'partner',  text: `私にとっても最高に美しい月よ！⋯⋯唆るぜ、これは！ 🌙💚` }
+                    { speaker: 'partner',  text: `俺にとっても最高に美しい月だ！……唆るぜ、これは！ 🌙💚` }
                 ]
             },
             /* ---------- 🪨 梅杜莎（只有第一隻能選） ---------- */
             medusa: [
-                { speaker: 'proposer', text: `{partner}，你還記得石之世界我送你的第一份禮物嗎？` },
+                { speaker: 'proposer', text: `{partner}，你還記得在石之世界，我送你的第一份禮物嗎？` },
                 { speaker: 'proposer', text: `果然不出我所料，你的驚訝反應跟我預料的100億%如出一轍。` },
                 { speaker: 'proposer', text: `這次，我想再用這枚 🪨 MEDUSA 大老師，邀請你參與我的時光機計畫。`, gift: true },
-                { speaker: 'partner',  text: `當然，未知的探索永遠是科學最好的贈禮。{proposer}，YES I DO。 🪨🩶` }
+                { speaker: 'partner',  text: `當然，未知的探索永遠是科學最好的贈禮。{proposer}，YES, I DO. 🪨🩶` }
             ],
             /* ---------- 🎯 子彈（只有第二隻能選） ---------- */
             bullet: [
-                { speaker: 'proposer', text: `{partner}，你還記得石之世界我送你的第一份「禮物」嗎？` },
+                { speaker: 'proposer', text: `{partner}，你還記得在石之世界，我送你的第一份「禮物」嗎？` },
                 { speaker: 'proposer', text: `當我知道那個科學家是你的時候，好像一切都說得通了。` },
                 { speaker: 'proposer', text: `雖然那枚 🎯 BULLET 現在看起來不是什麼好的見面禮，但如果可以⋯⋯`, gift: true },
                 { speaker: 'partner',  text: `蛤？什麼子彈？{proposer}，你送給我的不是玉米嗎？這可是復活人類的一份大禮呢！ 🎯💚` }

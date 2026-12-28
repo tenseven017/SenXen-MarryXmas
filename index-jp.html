@@ -52,6 +52,8 @@
             user-select: none;
             -webkit-user-select: none;
         }
+        /* Safari / iPhone: user-select none on an input blocks typing, so allow it there */
+        input { user-select: text; -webkit-user-select: text; }
 
         body {
             background-color: #0f172a;
@@ -680,7 +682,7 @@
             rocket: {
                 1: [ // 第一隻（石神千空）求婚
                     { speaker: 'proposer', text: `よぉ、{partner}！今日はクリスマスイブだな。天気はいいが、ここ数日は雪が降りそうだ。` },
-                    { speaker: 'proposer', text: `なぁ{partner}、出会って……3745回目のクリスマスだ。楽しみじゃねぇと言ったら100億%ウソになる。昔は石の世界で一緒にロケットを作ってたな。` },
+                    { speaker: 'proposer', text: `なぁ{partner}、出会ってから……3745回目のクリスマスだ。楽しみじゃねぇと言ったら100億%ウソになる。昔は石の世界で一緒にロケットを作ってたな。` },
                     { speaker: 'proposer', text: `そういや、あー、テメーに 🚀 ROCKET を一機作ってやった。今度チャンスがあったら、一緒に宇宙を見に行こうぜ。`, gift: true },
                     { speaker: 'partner',  text: `おやおや、{proposer}、それはプロポーズかい？実にエレガントだ。喜んで受けよう 🚀🩶` }
                 ],
@@ -718,15 +720,15 @@
                     { speaker: 'proposer', text: `{partner}、おや、今夜は満月だ。クリスマスイブと重なるとは、実にエレガントだね。` },
                     { speaker: 'proposer', text: `こうして並んで、{partner}と同じ月を見上げるのも、すっかり当たり前になったようだ。` },
                     { speaker: 'proposer', text: `🌙 今夜は月が綺麗ですね。`, gift: true },
-                    { speaker: 'partner',  text: `私にとっても最高に美しい月よ！⋯⋯唆るぜ、これは！ 🌙💚` }
+                    { speaker: 'partner',  text: `俺にとっても最高に美しい月だ！……唆るぜ、これは！ 🌙💚` }
                 ]
             },
             /* ---------- 🪨 梅杜莎（只有第一隻能選） ---------- */
             medusa: [
                 { speaker: 'proposer', text: `{partner}、石の世界で俺がテメーに贈った、最初のプレゼントを覚えてるか？` },
                 { speaker: 'proposer', text: `やっぱりな。テメーの驚いた反応は、俺の予想と100億%ドンピシャだ。` },
-                { speaker: 'proposer', text: `今度は、この 🪨 MEDUSA 大先生で、お前を俺のタイムマシン計画に招待する。`, gift: true },
-                { speaker: 'partner',  text: `もちろんだ。未知への探求こそ、科学がくれる最高の贈り物だからね。{proposer}、YES I DO。 🪨🩶` }
+                { speaker: 'proposer', text: `今度は、この 🪨 MEDUSA 大先生で、テメーを俺のタイムマシン計画に招待する。`, gift: true },
+                { speaker: 'partner',  text: `もちろんだ。未知への探求こそ、科学がくれる最高の贈り物だからね。{proposer}、YES, I DO. 🪨🩶` }
             ],
             /* ---------- 🎯 子彈（只有第二隻能選） ---------- */
             bullet: [
